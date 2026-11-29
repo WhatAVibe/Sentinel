@@ -6,7 +6,7 @@ Base: `http://<host>:8765` · all JSON · timestamps are unix **milliseconds** �
 
 Errors: HTTP 4xx/5xx with `{"error": "snake_case_code"}`.
 Common codes: `bad_code`, `too_many_attempts`, `not_found`, `expired`, `unauthorized`, `invalid_mobile_token`,
-`unsupported_command`, `phone_not_present`, `capture_busy`, `rate_limited`.
+`unsupported_command`, `phone_not_present`, `capture_busy`, `rate_limited`, `unknown_entry`, `launch_failed`.
 
 ## Public
 
@@ -32,6 +32,7 @@ Pairing status transitions: `pending → approved → claimed` (agent fetched it
 | POST | `/api/v1/agent/events` | `{events:[{ts,category,severity,title?,detail?,enc?}]}` | up to 500 per call |
 | POST | `/api/v1/agent/screenshots` | multipart: `file`, `enc=1` for ciphertext, `ts`, `monitor`, `monitor_name`, `width`, `height`, `trigger` | `{ok, screenshot}` |
 | POST | `/api/v1/agent/state` | `{away?, locked?, state?, settings?}` | returns updated device |
+| POST | `/api/v1/agent/launch-entries` | `{entries:[{id,name,icon?}]}` | replaces Remote Launch metadata; paths/args rejected |
 | GET | `/api/v1/agent/phones` | — | linked phones with timestamps |
 | DELETE | `/api/v1/agent/phones/{id}` | — | revoke a phone |
 | POST | `/api/v1/agent/messages/{mid}/reply` | `{reply?, enc?, status?}` | stores the PC's answer or ciphertext, emits an event for plaintext replies |
@@ -48,6 +49,7 @@ Pairing status transitions: `pending → approved → claimed` (agent fetched it
 | PATCH | `/api/v1/devices/{id}` | `{name?, settings{require_2fa_unlock?, protect_power?}}` | |
 | DELETE | `/api/v1/devices/{id}` | — | unpair this PC (removes all phones) |
 | POST | `/api/v1/devices/{id}/command` | `{type, args?, code?}` | `{ok, command}` |
+| GET | `/api/v1/devices/{id}/launch-entries` | - | `{entries:[{id,name,icon}]}` |
 | POST | `/api/v1/devices/{id}/message` | `{title?, body?, enc?, kind?, allow_reply?}` | stores a message (plaintext or `enc`) and queues it |
 | POST | `/api/v1/devices/{id}/companions` | `{name?, kind:"watch"}` | phone only, own device only; creates a confirmed watch token |
 | GET | `/api/v1/devices/{id}/messages?limit=` | — | message threads with replies |
@@ -71,11 +73,16 @@ key is never returned (the phone already holds it and sends it to the watch over
 ## Command types
 
 `lock, unlock, away_enable, away_disable, screenshot, shutdown, restart, sleep, hibernate, logoff,
-screen_off, screen_on, message, media, info, cancel_shutdown, alarm, agent_exit, lock_screen, unlock_screen`
+screen_off, screen_on, message, media, info, cancel_shutdown, alarm, agent_exit, lock_screen, unlock_screen,
+remote_launch`
 `clipboard` also accepted (args `{text}`).
 
-Code required: `unlock`, `away_disable`, `agent_exit`, `unlock_screen`; `shutdown`/`restart` when device
-`settings.protect_power` is true.
+Code required: `unlock`, `away_disable`, `agent_exit`, `unlock_screen`, `remote_launch`; `shutdown`/`restart`
+when device `settings.protect_power` is true. `remote_launch` always requires the code even when the device
+setting would otherwise skip 2FA.
+
+`remote_launch` args: `{entry_id}` only. The relay checks that ID against the device's `launch_entries` and
+rewrites the queued args to `{entry_id, code}`; any `path`, `args`, or other field is discarded.
 
 `lock_screen` args: `{message}` - covers every display with the wallpaper and blocks input.
 `unlock_screen` requires the TOTP code.

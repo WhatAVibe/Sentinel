@@ -89,6 +89,7 @@ public partial class SettingsView : UserControl
             : $"Linked · {link.CredentialId[..Math.Min(18, link.CredentialId.Length)]}…";
         AgentVersionText.Text = $"Sentinel agent {AgentInfo.Version}";
         RefreshUsbKeyStatus();
+        RefreshRemoteLaunchStatus();
         UpdateMasterStatus();
 
         StartupCheck.IsChecked = StartupManager.IsEnabled();
@@ -696,6 +697,7 @@ public partial class SettingsView : UserControl
             ? $"ADB: {devices} · path: {adb.AdbPath ?? "not found"}"
             : "Direct link disabled.";
         RefreshUsbKeyStatus();
+        RefreshRemoteLaunchStatus();
     }
 
     private void SetupUsbKey_Click(object sender, RoutedEventArgs e)
@@ -703,6 +705,22 @@ public partial class SettingsView : UserControl
         var window = new UsbKeySetupWindow { Owner = Window.GetWindow(this) };
         window.ShowDialog();
         RefreshUsbKeyStatus();
+    }
+
+    private void RemoteLaunch_Click(object sender, RoutedEventArgs e)
+    {
+        var window = new RemoteLaunchWindow { Owner = Window.GetWindow(this) };
+        window.ShowDialog();
+        RefreshRemoteLaunchStatus();
+    }
+
+    private void RefreshRemoteLaunchStatus()
+    {
+        if (RemoteLaunchText == null) return;
+        var count = App.Host.Config.LaunchEntries.Count;
+        RemoteLaunchText.Text = count == 0
+            ? "No apps configured"
+            : $"{count} app(s) - every remote launch requires the 6-digit code";
     }
 
     private void RefreshUsbKeyStatus()

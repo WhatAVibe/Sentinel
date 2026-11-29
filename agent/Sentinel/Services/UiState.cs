@@ -143,6 +143,7 @@ public sealed class UiState : INotifyPropertyChanged
         "screenshot" => Frozen("#5BC0EB"),
         "power" => Frozen("#F2A65A"),
         "idle" => Frozen("#7C8798"),
+        "launch" => Frozen("#6C8CFF"),
         _ => Frozen("#8B93A1")
     };
 

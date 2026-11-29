@@ -21,7 +21,8 @@ public partial class ActivityView : UserControl
         ("clipboard", "Clipboard"),
         ("session", "Session"),
         ("security", "Security"),
-        ("power", "Power")
+        ("power", "Power"),
+        ("launch", "Launches")
     };
 
     private readonly ObservableCollection<ActivityItem> _filtered = new();

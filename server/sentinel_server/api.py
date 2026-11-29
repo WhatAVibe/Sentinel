@@ -1,4 +1,5 @@
 import csv
+import base64
 import io
 import json
 import time
@@ -48,9 +49,10 @@ ALLOWED_COMMANDS = {
     "lock_screen",
     "unlock_screen",
     "clipboard",
+    "remote_launch",
 }
 
-CODE_REQUIRED = {"unlock", "away_disable", "agent_exit", "unlock_screen"}
+CODE_REQUIRED = {"unlock", "away_disable", "agent_exit", "unlock_screen", "remote_launch"}
 
 ONLINE_WINDOW_MS = 90_000
 
@@ -230,6 +232,14 @@ def serialize_event(row: dict) -> dict:
         "title": row["title"],
         "detail": parse_json(row.get("detail"), None),
         "enc": row.get("enc"),
+    }
+
+
+def serialize_launch_entry(row: dict) -> dict:
+    return {
+        "id": row["entry_id"],
+        "name": row["name"],
+        "icon": row.get("icon") or "",
     }
 
 
@@ -878,6 +888,50 @@ def trim_screenshots(device_id: str) -> int:
     return removed
 
 
+@bp.post("/agent/launch-entries")
+@agent_required
+def agent_launch_entries():
+    body = _json_body()
+    entries = body.get("entries") or []
+    if not isinstance(entries, list):
+        return jsonify(error="bad_entries"), 400
+    if len(entries) > 50:
+        return jsonify(error="too_many_entries"), 400
+
+    cleaned = []
+    seen = set()
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        entry_id = str(item.get("id") or "").strip()
+        name = str(item.get("name") or "").strip()[:48]
+        icon = item.get("icon") or ""
+        if not entry_id or len(entry_id) > 64 or entry_id in seen:
+            continue
+        if not name or not isinstance(icon, str):
+            continue
+        if len(icon) > 32768:
+            icon = ""
+        if icon:
+            try:
+                base64.b64decode(icon, validate=True)
+            except Exception:
+                icon = ""
+        seen.add(entry_id)
+        cleaned.append((g.device_id, entry_id, name, icon, now_ms()))
+
+    db().execute("DELETE FROM launch_entries WHERE device_id=?", (g.device_id,))
+    for row in cleaned:
+        db().execute(
+            "INSERT INTO launch_entries (device_id, entry_id, name, icon, updated_at) "
+            "VALUES (?,?,?,?,?)",
+            row,
+        )
+    db().audit("agent", "launch_entries.sync", {"device": g.device_id, "count": len(cleaned)})
+    hub().push_to_device_clients(g.device_id, {"type": "launch_entries"})
+    return jsonify(ok=True, count=len(cleaned))
+
+
 @bp.post("/agent/state")
 @agent_required
 def agent_state():
@@ -1001,6 +1055,7 @@ def agent_purge_device():
     db().execute("DELETE FROM events WHERE device_id = ?", (device_id,))
     db().execute("DELETE FROM screenshots WHERE device_id = ?", (device_id,))
     db().execute("DELETE FROM messages WHERE device_id = ?", (device_id,))
+    db().execute("DELETE FROM launch_entries WHERE device_id = ?", (device_id,))
     db().execute("DELETE FROM devices WHERE id = ?", (device_id,))
     db().audit(g.actor, "device.purged", {"device": device_id, "phones": len(shots)})
     return jsonify(ok=True)
@@ -1078,6 +1133,18 @@ def get_device(did):
     return jsonify(device=data)
 
 
+@bp.get("/devices/<did>/launch-entries")
+@mobile_required
+def list_launch_entries(did):
+    if did != g.device_id:
+        return jsonify(error="forbidden"), 403
+    rows = db().all(
+        "SELECT * FROM launch_entries WHERE device_id=? ORDER BY name COLLATE NOCASE",
+        (did,),
+    )
+    return jsonify(entries=[serialize_launch_entry(row) for row in rows])
+
+
 @bp.patch("/devices/<did>")
 @mobile_required
 def patch_device(did):
@@ -1101,6 +1168,7 @@ def delete_device(did):
     if did != g.device_id:
         return jsonify(error="forbidden"), 403
     db().execute("DELETE FROM mobiles WHERE device_id=?", (did,))
+    db().execute("DELETE FROM launch_entries WHERE device_id=?", (did,))
     db().execute("DELETE FROM devices WHERE id=?", (did,))
     db().audit("mobile", "device.removed", {"device": did})
     return jsonify(ok=True)
@@ -1119,6 +1187,8 @@ def create_command(did):
     code = str(body.get("code") or "").strip()
 
     needs_code = ctype in CODE_REQUIRED and settings.get("require_2fa_unlock", True)
+    if ctype == "remote_launch":
+        needs_code = True
     if ctype in ("shutdown", "restart") and settings.get("protect_power"):
         needs_code = True
     if needs_code:
@@ -1133,6 +1203,16 @@ def create_command(did):
     args = body.get("args") or {}
     if not isinstance(args, dict):
         args = {}
+    if ctype == "remote_launch":
+        entry_id = str(args.get("entry_id") or "").strip()
+        if not entry_id or len(entry_id) > 64 or not db().one(
+            "SELECT entry_id FROM launch_entries WHERE device_id=? AND entry_id=?",
+            (did, entry_id),
+        ):
+            db().audit("mobile", "launch.unknown_entry", {"device": did, "entry": entry_id[:64]})
+            return jsonify(error="unknown_entry"), 404
+        # The phone may only select an ID. Paths and arguments stay on the PC.
+        args = {"entry_id": entry_id}
     if code:
         args["code"] = code
     kind = "watch" if "SentinelWatch" in (request.headers.get("User-Agent") or "") else "phone"

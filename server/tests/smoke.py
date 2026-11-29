@@ -117,6 +117,64 @@ def main():
     conf = call("POST", f"/api/v1/agent/phones/{mid}/confirm", {"code": totp_now(totp_secret)}, agent)
     check("phone confirmed", bool(conf and conf.get("ok")), str(conf))
 
+    sync = call(
+        "POST",
+        "/api/v1/agent/launch-entries",
+        {"entries": [{"id": "smoke-app", "name": "Smoke App", "icon": ""}]},
+        agent,
+    )
+    check("launch entries sync", bool(sync and sync.get("count") == 1), str(sync))
+
+    entries = call("GET", f"/api/v1/devices/{did}/launch-entries", token=mobile)
+    check(
+        "launch entries listed",
+        bool(entries and entries.get("entries") and entries["entries"][0]["name"] == "Smoke App"),
+        str(entries),
+    )
+
+    launch_denied = call(
+        "POST",
+        f"/api/v1/devices/{did}/command",
+        {"type": "remote_launch", "args": {"entry_id": "smoke-app"}},
+        mobile,
+        expect=403,
+    )
+    check("remote launch requires code", launch_denied is not None)
+
+    launch_unknown = call(
+        "POST",
+        f"/api/v1/devices/{did}/command",
+        {"type": "remote_launch", "code": totp_now(totp_secret), "args": {"entry_id": "missing"}},
+        mobile,
+        expect=404,
+    )
+    check("remote launch rejects unknown entry", launch_unknown is not None)
+
+    launch = call(
+        "POST",
+        f"/api/v1/devices/{did}/command",
+        {
+            "type": "remote_launch",
+            "code": totp_now(totp_secret),
+            "args": {"entry_id": "smoke-app", "path": "C:\\Windows\\System32\\cmd.exe"},
+        },
+        mobile,
+    )
+    check("remote launch queued", bool(launch and launch["command"]["status"] == "pending"), str(launch))
+    launch_args = launch["command"]["args"] if launch else {}
+    check("remote launch strips path", set(launch_args) <= {"entry_id", "code"}, str(launch_args))
+    launch_cid = launch["command"]["id"] if launch else ""
+    launch_poll = call("GET", "/api/v1/agent/commands?wait=2", token=agent)
+    launch_got = launch_poll["commands"][0] if launch_poll and launch_poll.get("commands") else None
+    check("agent receives launch command", bool(launch_got and launch_got["id"] == launch_cid), str(launch_poll))
+    check(
+        "launch command has no path",
+        bool(launch_got and set(launch_got.get("args") or {}) <= {"entry_id", "code"}),
+        str(launch_got),
+    )
+    if launch_cid:
+        call("POST", f"/api/v1/agent/commands/{launch_cid}/result", {"ok": True, "data": {"entry_id": "smoke-app"}}, agent)
+
     devices = call("GET", "/api/v1/devices", token=mobile)
     check("device list online", devices and devices["devices"][0]["online"] and devices["devices"][0]["away"], str(devices))
     check("device secret hidden from list", "totp_secret" not in devices["devices"][0])

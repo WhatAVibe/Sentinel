@@ -8,6 +8,7 @@ import '../widgets.dart';
 import 'activity_page.dart';
 import 'gallery_page.dart';
 import 'home_page.dart';
+import 'launch_page.dart';
 import 'pair_screen.dart';
 import 'security_page.dart';
 import 'settings_page.dart';
@@ -31,7 +32,7 @@ class _ShellState extends State<Shell> {
     });
   }
 
-  static const _titles = ['Dashboard', 'Activity', 'Screenshots', 'Security'];
+  static const _titles = ['Dashboard', 'Activity', 'Screenshots', 'Security', 'Remote Launch'];
 
   void _showPcPicker(BuildContext context, AppState state) {
     showModalBottomSheet<void>(
@@ -185,6 +186,7 @@ class _ShellState extends State<Shell> {
           ActivityPage(),
           GalleryPage(),
           SecurityPage(),
+          LaunchPage(),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -197,6 +199,7 @@ class _ShellState extends State<Shell> {
             BottomNavigationBarItem(icon: Icon(Icons.timeline_rounded), label: 'Activity'),
             BottomNavigationBarItem(icon: Icon(Icons.photo_library_outlined), label: 'Shots'),
             BottomNavigationBarItem(icon: Icon(Icons.shield_outlined), label: 'Security'),
+            BottomNavigationBarItem(icon: Icon(Icons.rocket_launch_rounded), label: 'Apps'),
           ],
         ),
       ),

@@ -12,10 +12,10 @@ still current.
 
 | Component | Version source | Current |
 |---|---|---|
-| Windows agent | `agent/Sentinel/Services/AgentInfo.cs`, `Sentinel.csproj` | 2.1.0 |
-| Installer | `installer/Sentinel.Installer/InstallerCore.cs`, `.csproj` | 3.1.0 |
-| Relay | `server/sentinel_server/config.py` | 2.0.1 |
-| Phone app | `mobile/pubspec.yaml` | 2.0.2 (20) |
+| Windows agent | `agent/Sentinel/Services/AgentInfo.cs`, `Sentinel.csproj` | 2.2.0 |
+| Installer | `installer/Sentinel.Installer/InstallerCore.cs`, `.csproj` | 3.2.0 |
+| Relay | `server/sentinel_server/config.py` | 2.1.0 |
+| Phone app | `mobile/pubspec.yaml` | 2.1.0 (21) |
 | Watch app | `watch/app/build.gradle.kts` | 2.0.1 (12) |
 | Flipper app | `flipper/application.fam` | 1.1.0 |
 | USB key | `usbkey/Cargo.toml` | 0.1.0 |
@@ -92,6 +92,9 @@ cd D:\Projects\Sentinel\mobile
 flutter analyze
 flutter build apk --release --split-per-abi
 ```
+
+`android/gradle.properties` disables Kotlin incremental compilation because the project is on D: while the
+Pub cache is on C:. Kotlin cannot relativize those paths; re-enable it only after both are on the same drive.
 
 ### Watch app
 
@@ -217,21 +220,21 @@ cd D:\Projects\Sentinel
 git status --short
 git diff --check
 git add <intended files>
-git commit -m "3.1.0: USB presence key, secure-lock integration, release docs"
+git commit -m "3.2.0: Remote Launch allowlist, phone Apps tab, release docs"
 git push origin main
 
-git tag -a v3.1.0 -m "Sentinel 3.1.0"
-git push origin v3.1.0
+git tag -a v3.2.0 -m "Sentinel 3.2.0"
+git push origin v3.2.0
 ```
 
 Release assets:
 
-- `Sentinel Setup 3.1.0.exe`
-- `Sentinel-Agent-2.1.0-win-x64.exe` if publishing the portable agent
-- `Sentinel-Phone-2.0.2.apk`
+- `Sentinel Setup 3.2.0.exe`
+- `Sentinel-Agent-2.2.0-win-x64.exe` if publishing the portable agent
+- `Sentinel-Phone-2.1.0.apk`
 - `Sentinel-Watch-2.0.1.apk`
 - `Sentinel-Flipper-1.1.0.fap`
-- `Sentinel-Relay-2.0.1.zip`
+- `Sentinel-Relay-2.1.0.zip`
 - `SHA256SUMS.txt`
 
 After publishing, fetch the live assets and verify the hashes and version strings. Do not reuse a version
@@ -240,6 +243,7 @@ number for a changed binary.
 ## Related docs
 
 - [docs/USB-KEY.md](docs/USB-KEY.md) - USB presence key design, threat model, CLI and limitations
+- [docs/REMOTE-LAUNCH.md](docs/REMOTE-LAUNCH.md) - Remote Launch allowlist and ID-only command flow
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - component and secure-lock internals
 - [docs/SECURITY.md](docs/SECURITY.md) - hardening and threat model
 - [docs/LOGGING.md](docs/LOGGING.md) - log locations, rotation and diagnostics

@@ -206,6 +206,7 @@ abstract class SentinelClient {
   Future<bool> fetchConfirmed();
   Future<List<ActivityEvent>> fetchEvents({int since = 0, int before = 0, int limit = 200});
   Future<List<Shot>> fetchScreenshots({int beforeTs = 0, int limit = 120});
+  Future<List<LaunchEntry>> fetchLaunchEntries();
   Future<Uint8List> fetchShotBytes(Shot shot);
   Future<CommandResult> sendCommand(String type, {Map<String, dynamic>? args, String? code});
   Future<CommandResult> sendMessage({
@@ -291,6 +292,9 @@ class RelayClient implements SentinelClient {
                       .toList(),
                 ));
                 break;
+              case 'launch_entries':
+                _controller.add(const PushEvent('launch_entries'));
+                break;
               case 'command':
                 _controller.add(PushEvent('command', asMap(decoded['command'])));
                 break;
@@ -351,6 +355,19 @@ class RelayClient implements SentinelClient {
     final older = beforeTs > 0 ? '&before=$beforeTs' : '';
     final body = await _api.get('/api/v1/devices/$_deviceId/screenshots?limit=$limit$older');
     return (body['screenshots'] as List? ?? const []).map((e) => Shot.fromJson(asMap(e))).toList();
+  }
+
+  @override
+  Future<List<LaunchEntry>> fetchLaunchEntries() async {
+    try {
+      final body = await _api.get('/api/v1/devices/$_deviceId/launch-entries');
+      return (body['entries'] as List? ?? const [])
+          .map((e) => LaunchEntry.fromJson(asMap(e)))
+          .toList();
+    } on ApiError catch (error) {
+      if (error.status == 404) return const [];
+      rethrow;
+    }
   }
 
   @override
@@ -529,6 +546,19 @@ class DirectClient implements SentinelClient {
   Future<List<Shot>> fetchScreenshots({int beforeTs = 0, int limit = 120}) async {
     final body = await _api.get('/local/screenshots');
     return (body['screenshots'] as List? ?? const []).map((e) => Shot.fromJson(asMap(e))).toList();
+  }
+
+  @override
+  Future<List<LaunchEntry>> fetchLaunchEntries() async {
+    try {
+      final body = await _api.get('/local/launch-entries');
+      return (body['entries'] as List? ?? const [])
+          .map((e) => LaunchEntry.fromJson(asMap(e)))
+          .toList();
+    } on ApiError catch (error) {
+      if (error.status == 404) return const [];
+      rethrow;
+    }
   }
 
   @override

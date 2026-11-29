@@ -126,6 +126,17 @@ CREATE TABLE IF NOT EXISTS messages (
 
 CREATE INDEX IF NOT EXISTS idx_messages_device ON messages(device_id, created_at);
 
+CREATE TABLE IF NOT EXISTS launch_entries (
+    device_id TEXT NOT NULL,
+    entry_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    icon TEXT,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (device_id, entry_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_launch_entries_device ON launch_entries(device_id);
+
 CREATE INDEX IF NOT EXISTS idx_devices_token ON devices(token_hash);
 CREATE INDEX IF NOT EXISTS idx_mobiles_token ON mobiles(token_hash);
 """

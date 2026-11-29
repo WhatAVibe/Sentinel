@@ -4,6 +4,14 @@ using System.Text.Json.Serialization;
 
 namespace Sentinel.Services;
 
+public sealed class LaunchEntry
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Name { get; set; } = "";
+    public string Path { get; set; } = "";
+    public string Arguments { get; set; } = "";
+}
+
 public sealed class AppConfig
 {
     public string DeviceId { get; set; } = "";
@@ -54,6 +62,7 @@ public sealed class AppConfig
     public int LocalPort { get; set; } = 8790;
 
     public List<string> TrustedAdbSerials { get; set; } = new();
+    public List<LaunchEntry> LaunchEntries { get; set; } = new();
 
     [JsonIgnore] public string AgentToken => Secrets.Unprotect(ProtectedAgentToken);
     [JsonIgnore] public string TotpSecret => Secrets.Unprotect(ProtectedTotpSecret);

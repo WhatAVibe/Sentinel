@@ -6,11 +6,11 @@ Every component is published on **[Releases](https://github.com/WhatAVibe/Sentin
 
 | Component | Asset |
 |---|---|
-| Windows agent + installer | `Sentinel-Setup-3.1.0.exe` |
-| Windows agent only | `Sentinel-Agent-2.1.0-win-x64.exe` |
-| Phone (Android 8+) | `Sentinel-Phone-2.0.2.apk` |
+| Windows agent + installer | `Sentinel-Setup-3.2.0.exe` |
+| Windows agent only | `Sentinel-Agent-2.2.0-win-x64.exe` |
+| Phone (Android 8+) | `Sentinel-Phone-2.1.0.apk` |
 | Wear OS 3+ | `Sentinel-Watch-2.0.1.apk` |
-| Relay | `Sentinel-Relay-2.0.1.zip` |
+| Relay | `Sentinel-Relay-2.1.0.zip` |
 | Checksums | `SHA256SUMS.txt` |
 
 The relay is the only piece that has to be reachable from the internet; the PC and phone connect outbound

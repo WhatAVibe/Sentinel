@@ -280,6 +280,25 @@ Flipper                      Phone app                       Relay / Agent
 - Optional standalone mode replaces the BLE hop with a UART link (115200, GPIO 13/14) to an ESP32 running
   `flipper/esp32/sentinel_bridge.ino`, which then holds the token in NVS.
 
+## Remote Launch
+
+The desktop owns a list of `LaunchEntry` items in `AppConfig.LaunchEntries`: ID, name, path and optional
+arguments. The relay only receives `{id, name, icon}` from `POST /agent/launch-entries`; paths and arguments
+never leave the PC.
+
+Phone -> relay -> agent:
+
+1. `POST /devices/<id>/command` with `{type: "remote_launch", code, args: {entry_id}}`.
+2. Relay verifies the mobile token and TOTP, checks the ID exists in `launch_entries`, and rewrites args to
+   `{entry_id, code}`. A path or extra argument in the request is discarded.
+3. Agent re-verifies TOTP, finds the entry in local config, requires an existing `.exe` or `.lnk`, and starts
+   it with `Process.Start`. It records a `launch` activity event and a local log line.
+4. The phone receives the launch event and can refresh the list. Icons are 64x64 PNGs uploaded with the
+   name; the path is not included.
+
+There is no shell, no PowerShell and no command-line passthrough from the relay. The user must add `cmd.exe`
+or a script host explicitly for that to be possible, and the UI labels this as a local allowlist choice.
+
 ## Configuration
 
 **Server** — `server/config.json` (auto-created).
@@ -309,5 +328,5 @@ Flipper                      Phone app                       Relay / Agent
 
 ## Versioning
 
-Agent 2.1.0 · server 2.0.1 · app 2.0.2 · watch 2.0.1, flipper 1.1 · relay protocol v1.2. Breaking API changes bump the protocol and the
+Agent 2.2.0 · server 2.1.0 · app 2.1.0 · watch 2.0.1, flipper 1.1 · relay protocol v1.2. Breaking API changes bump the protocol and the
 `min_payload`/`min_loader` style checks can be mirrored from the Flopware setup if the suite is extended.

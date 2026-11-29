@@ -163,6 +163,10 @@ public sealed class ApiClient : IDisposable
         SendAsync<JsonElement>(HttpMethod.Post, "/api/v1/agent/events",
             new { events = events.Select(e => e.ToWire()).ToArray() }, ct);
 
+    public Task PostLaunchEntriesAsync(IEnumerable<LaunchEntryWire> entries, CancellationToken ct) =>
+        SendAsync<JsonElement>(HttpMethod.Post, "/api/v1/agent/launch-entries",
+            new { entries = entries.ToArray() }, ct);
+
     public async Task<AgentEventsResponse> GetEventsAsync(long before, int limit, CancellationToken ct)
     {
         var path = $"/api/v1/agent/events?limit={limit}" + (before > 0 ? $"&before={before}" : "");

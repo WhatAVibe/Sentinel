@@ -15,7 +15,7 @@ Lock it, watch it, message it, and get it back — without a cloud account.
 [![Watch](https://img.shields.io/badge/watch-Wear%20OS%20Tiles-4285F4?style=flat-square&logo=wearos&logoColor=white)](#4-wear-os-app)
 [![Flipper](https://img.shields.io/badge/remote-Flipper%20Zero-FF8200?style=flat-square)](#6-flipper-zero-optional)
 [![Release](https://img.shields.io/github/v/release/WhatAVibe/Sentinel?style=flat-square&color=6EE7A8&label=release)](https://github.com/WhatAVibe/Sentinel/releases/latest)
-[![Version](https://img.shields.io/badge/version-3.1.0-6EE7A8?style=flat-square)](#versioning)
+[![Version](https://img.shields.io/badge/version-3.2.0-6EE7A8?style=flat-square)](#versioning)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [Download](#download) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [Security](#security-model) · [Customization](#customization) · [Docs](#documentation) · [Troubleshooting](#troubleshooting)
@@ -36,15 +36,15 @@ unsigned; Windows SmartScreen will ask you to confirm the publisher.
 
 | Platform | File | Notes |
 |---|---|---|
-| **Windows 10/11 x64** | [Sentinel-Setup-3.1.0.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Setup-3.1.0.exe) | Installer with the self-contained agent 2.1.0, QR pairing, Update/Repair and an agent-based uninstaller. Recommended. |
-| Windows (agent only) | [Sentinel-Agent-2.1.0-win-x64.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Agent-2.1.0-win-x64.exe) | Portable single file; no installer, keeps `%APPDATA%\Sentinel` |
-| **Android 8.0+** | [Sentinel-Phone-2.0.2.apk](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Phone-2.0.2.apk) | Flutter phone app |
+| **Windows 10/11 x64** | [Sentinel-Setup-3.2.0.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Setup-3.2.0.exe) | Installer with the self-contained agent 2.2.0, QR pairing, Update/Repair and an agent-based uninstaller. Recommended. |
+| Windows (agent only) | [Sentinel-Agent-2.2.0-win-x64.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Agent-2.2.0-win-x64.exe) | Portable single file; no installer, keeps `%APPDATA%\Sentinel` |
+| **Android 8.0+** | [Sentinel-Phone-2.1.0.apk](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Phone-2.1.0.apk) | Flutter phone app |
 | Wear OS 3+ (API 30) | [Sentinel-Watch-2.0.1.apk](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Watch-2.0.1.apk) | Companion watch app, four tiles and complications |
-| Relay server | [Sentinel-Relay-2.0.1.zip](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Relay-2.0.1.zip) | Flask + SQLite relay source; Python 3.10+ |
+| Relay server | [Sentinel-Relay-2.1.0.zip](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Relay-2.1.0.zip) | Flask + SQLite relay source; Python 3.10+ |
 | Flipper Zero | [Sentinel-Flipper-1.1.0.fap](https://github.com/WhatAVibe/Sentinel/releases/download/flipper-v1.1.0/Sentinel-Flipper-1.1.0.fap) | Separate `flipper-v1.1.0` release (BLE bridge) |
 | Checksums | [SHA256SUMS.txt](https://github.com/WhatAVibe/Sentinel/releases/latest/download/SHA256SUMS.txt) | Verify with `sha256sum -c SHA256SUMS.txt` |
 
-Install the phone app with `adb install -r Sentinel-Phone-2.0.2.apk`, or open the APK on the phone. The watch
+Install the phone app with `adb install -r Sentinel-Phone-2.1.0.apk`, or open the APK on the phone. The watch
 app goes over Wireless debugging: `adb connect <watch-ip>:<port>` then `adb install -r
 Sentinel-Watch-2.0.1.apk`. The relay is a plain folder — unzip it and follow
 [Quick start](#1-relay-server) below.
@@ -54,7 +54,7 @@ Sentinel-Watch-2.0.1.apk`. The relay is a plain folder — unzip it and follow
 ## Public relay
 
 There is a hosted relay for testing at **https://sentinel.whatavibe.net**. It runs the same code as
-`Sentinel-Relay-2.0.1.zip`, with HTTPS, per-device screenshot quotas (500 images / 1 GB, oldest deleted),
+`Sentinel-Relay-2.1.0.zip`, with HTTPS, per-device screenshot quotas (500 images / 1 GB, oldest deleted),
 5 manual captures per 30 minutes, an event ingestion cap, and an offline cleanup thread.
 
 **What it is good for:** trying Sentinel without a VPS, a small number of personal PCs, phones and watches,
@@ -181,6 +181,7 @@ No accounts, no subscriptions, no telemetry. One Flask process, one SQLite file,
 | **Clipboard push** | Tap the live code on the phone or watch to put it on the PC clipboard, then Ctrl+V |
 | **Hardware key** | Link a FIDO2 key (YubiKey, Flipper) and unlock locally with a touch |
 | **USB presence key** | Encrypted, drive-bound marker that can lock on removal or release the secure lock on insert. See [docs/USB-KEY.md](docs/USB-KEY.md) |
+| **Remote Launch** | Allowlisted desktop apps with extracted icons on the phone. ID-only commands, local path validation and a required 2FA code. See [docs/REMOTE-LAUNCH.md](docs/REMOTE-LAUNCH.md) |
 | **Secure lock** | Full-desktop 2FA lock that swallows shortcuts and input until the code is entered |
 | **Watchdog** | Detached supervisor relaunches the agent after an unauthorized kill |
 | **Multiple PCs** | Pair several PCs, switch between them, give each a local name |
@@ -341,7 +342,7 @@ again. Docker: `docker compose stop sentinel`, restore into the `sentinel-data` 
 
 ### 2. Windows agent
 
-Run **[Sentinel-Setup-3.1.0.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Setup-3.1.0.exe)**
+Run **[Sentinel-Setup-3.2.0.exe](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Setup-3.2.0.exe)**
 and follow the wizard: terms, install location, recovery password, relay address, pairing. Re-running the
 setup offers **Update / Repair** or **Uninstall**.
 
@@ -389,7 +390,7 @@ Silent fleet installs: `Sentinel Setup.exe --silent --relay <url> --recovery <pa
 
 ### 3. Phone app
 
-Install **[Sentinel-Phone-2.0.2.apk](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Phone-2.0.2.apk)**
+Install **[Sentinel-Phone-2.1.0.apk](https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Phone-2.1.0.apk)**
 (Android 8.0+), or build it:
 
 ```powershell
@@ -610,6 +611,7 @@ Common relay keys:
 |---|---|
 | [docs/SETUP.md](docs/SETUP.md) | Step-by-step install, tunnels, ADB direct link, pairing |
 | [docs/USB-KEY.md](docs/USB-KEY.md) | USB presence key: enrollment, encryption, secure-lock rules, limitations |
+| [docs/REMOTE-LAUNCH.md](docs/REMOTE-LAUNCH.md) | Remote Launch allowlist, ID-only command flow, icons, security limits |
 | [docs/SECURITY.md](docs/SECURITY.md) | Threat model, secrets, secure lock, hardening checklist |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Agent internals, capture pipeline, relay protocol |
 | [docs/API.md](docs/API.md) | REST endpoints, payloads, errors |
@@ -725,11 +727,11 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Component | Version | Stack |
 |---|---|---|
-| Windows agent | 2.1.0 | C# / .NET 10 WPF |
-| Relay server | 2.0.1 | Python / Flask / SQLite |
-| Phone app | 2.0.2 (build 20) | Flutter |
+| Windows agent | 2.2.0 | C# / .NET 10 WPF |
+| Relay server | 2.1.0 | Python / Flask / SQLite |
+| Phone app | 2.1.0 (build 21) | Flutter |
 | Wear OS app | 2.0.1 | Kotlin / Compose / Tiles / Complications |
-| Desktop installer | 3.1.0 | WPF setup and agent uninstaller |
+| Desktop installer | 3.2.0 | WPF setup and agent uninstaller |
 | USB key | 0.1.0 | Rust / eframe / AES-256-GCM |
 | Flipper app | 1.1 | C / Flipper SDK (API 87.1) |
 

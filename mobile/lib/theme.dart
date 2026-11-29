@@ -135,6 +135,8 @@ Color categoryColor(String category) {
       return const Color(0xFF5BC0EB);
     case 'power':
       return const Color(0xFFF2A65A);
+    case 'launch':
+      return const Color(0xFF6C8CFF);
     default:
       return const Color(0xFF8B93A1);
   }
@@ -158,6 +160,8 @@ IconData categoryIcon(String category) {
       return Icons.photo_camera_rounded;
     case 'power':
       return Icons.power_settings_new_rounded;
+    case 'launch':
+      return Icons.rocket_launch_rounded;
     default:
       return Icons.bolt_rounded;
   }

@@ -9,11 +9,11 @@ Only the latest released versions receive fixes:
 
 | Component | Supported |
 |---|---|
-| Agent | 2.1.x |
-| Relay | 2.0.x |
-| Phone app | 2.0.x |
+| Agent | 2.2.x |
+| Relay | 2.1.x |
+| Phone app | 2.1.x |
 | Watch app | 2.0.x |
-| USB key | 0.1.x (agent 2.1.0 bundle) |
+| USB key | 0.1.x (agent 2.2.0 bundle) |
 
 ## Reporting a vulnerability
 
@@ -72,6 +72,22 @@ threat model; see [docs/USB-KEY.md](docs/USB-KEY.md). Use the FIDO2 security-key
   replaced and no second overlay is created.
 - The overlay cannot block Ctrl+Alt+Del; that is a Windows secure-desktop limitation, not a Sentinel bug.
 - The 2FA code, recovery password and linked phone remain valid fallbacks when the USB key is lost.
+
+## Remote Launch
+
+Remote Launch is an allowlist, not an RCE surface:
+
+- The phone sends only `entry_id` plus the TOTP code.
+- The relay checks the entry exists for that device, strips paths/arguments, and requires a code even if the
+  device setting normally skips 2FA.
+- The agent re-verifies the code, looks up the ID in local config, validates an existing `.exe`/`.lnk` path,
+  and starts it with locally stored arguments.
+- Paths and arguments never reach the relay or phone. Icons and names do.
+- Every attempt is logged as `launch` activity; unknown IDs are rejected.
+- A user who adds a shell (`cmd.exe`, PowerShell, a script host) to the allowlist has intentionally added a
+  shell. The UI recommends real application paths or shortcuts.
+
+See [docs/REMOTE-LAUNCH.md](docs/REMOTE-LAUNCH.md).
 
 ## Release artifacts
 

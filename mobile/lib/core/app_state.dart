@@ -21,6 +21,7 @@ class AppState extends ChangeNotifier {
   Device? device;
   List<ActivityEvent> events = [];
   List<Shot> shots = [];
+  List<LaunchEntry> launchEntries = [];
   bool eventsHasMore = false;
   bool eventsLoadingOlder = false;
   bool shotsHasMore = false;
@@ -106,6 +107,7 @@ class AppState extends ChangeNotifier {
     device = null;
     events = [];
     shots = [];
+    launchEntries = [];
     eventsHasMore = false;
     shotsHasMore = false;
     connected = false;
@@ -189,6 +191,7 @@ class AppState extends ChangeNotifier {
       if (events.isNotEmpty) _lastEventId = events.first.id;
       shots = await current.fetchScreenshots();
       shotsHasMore = shots.length >= 120;
+      launchEntries = await current.fetchLaunchEntries();
       notifyListeners();
     } catch (error) {
       if (error is ApiError &&
@@ -243,6 +246,9 @@ class AppState extends ChangeNotifier {
         }
         device = incoming;
         connected = incoming.online;
+        break;
+      case 'launch_entries':
+        unawaited(refreshLaunchEntries());
         break;
       case 'events':
         final incoming = (event.data as List).cast<ActivityEvent>();
@@ -343,6 +349,23 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> refreshLaunchEntries() async {
+    final current = client;
+    if (current == null) return;
+    try {
+      launchEntries = await current.fetchLaunchEntries();
+      lastError = null;
+    } catch (error) {
+      if (isPendingConfirmation(error) ||
+          (error is ApiError &&
+              (error.code == 'invalid_mobile_token' || error.code == 'unauthorized'))) {
+        return;
+      }
+      lastError = describeError(error);
+    }
+    notifyListeners();
+  }
+
   Future<void> handleServerUnpair() async {
     await store.clearSessions();
     await SentinelWidgets.clear();
@@ -355,6 +378,7 @@ class AppState extends ChangeNotifier {
     device = null;
     events = [];
     shots = [];
+    launchEntries = [];
     _shotCache.clear();
     _shotCacheOrder.clear();
     connected = false;
@@ -575,6 +599,7 @@ class AppState extends ChangeNotifier {
     device = null;
     events = [];
     shots = [];
+    launchEntries = [];
     _shotCache.clear();
     _shotCacheOrder.clear();
     connected = false;

@@ -33,6 +33,7 @@ class _ActivityPageState extends State<ActivityPage> {
     ('session', 'Session'),
     ('security', 'Security'),
     ('power', 'Power'),
+    ('launch', 'Launches'),
   ];
 
   static const _labels = {
@@ -50,6 +51,7 @@ class _ActivityPageState extends State<ActivityPage> {
     'idle': 'Idle',
     'screenshot': 'Screenshots',
     'system': 'System',
+    'launch': 'Remote launch',
   };
 
   @override

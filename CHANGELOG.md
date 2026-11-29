@@ -3,6 +3,64 @@
 All notable changes to Sentinel. Versions are per component; the installer/product version is what the
 release tags use.
 
+## [3.2.0] - 2026-11-29
+
+Installer 3.2.0 · Agent 2.2.0 · Relay 2.1.0 · Phone 2.1.0 (21) · Watch 2.0.1 (12) · Flipper 1.1.0
+
+### Added
+
+- **Remote Launch.** Desktop allowlist in Sentinel → Settings → Security → Remote Launch. Add up to 50
+  `.exe`/`.lnk` entries with a display name, optional local args and a test launch. The phone gets an **Apps**
+  tab showing the extracted icon and name. Remote commands carry only an `entry_id`; paths and arguments
+  never leave the PC.
+- **Hardening.** The relay requires the mobile token and TOTP for every launch, verifies the ID is in
+  `launch_entries`, strips all other args, and audits the command. The agent re-verifies TOTP, checks its
+  local allowlist, requires an existing `.exe`/`.lnk`, and starts it without a shell.
+- **Logging.** New `launch` activity category and filter on desktop/phone; agent logs entry ID, name, path
+  and PID locally. Relay receives name/icon only.
+- **Docs.** `docs/REMOTE-LAUNCH.md`, updated `BUILD.md`, `SECURITY.md`, `ARCHITECTURE.md`, `LOGGING.md` and
+  component READMEs.
+- **Tests.** Server smoke test covers allowlist sync, code requirement, unknown IDs, path stripping and agent
+  delivery. Agent probe covers bad code, unknown entry, allowlisted launch with injected path ignored, and
+  launch activity.
+
+### Changed
+
+- Version bumps: installer 3.2.0, agent 2.2.0, relay 2.1.0, phone 2.1.0 (21). Watch and Flipper unchanged.
+
+### Files touched
+
+- New: `agent/Sentinel/Services/RemoteLaunch.cs`, `agent/Sentinel/Views/RemoteLaunchWindow.xaml(.cs)`,
+  `mobile/lib/screens/launch_page.dart`, `docs/REMOTE-LAUNCH.md`
+- Agent: `ConfigStore.cs`, `AgentHost.cs`, `ApiClient.cs`, `LocalApiServer.cs`, `UiState.cs`,
+  `ActivityView.xaml.cs`, `SettingsView.xaml(.cs)`, `AgentInfo.cs`, `Sentinel.csproj`
+- Relay: `api.py`, `db.py`, `config.py`, `tests/smoke.py`, `README.md`
+- Phone: `models.dart`, `core/api.dart`, `core/app_state.dart`, `screens/shell.dart`,
+  `screens/activity_page.dart`, `screens/launch_page.dart`, `theme.dart`, `pubspec.yaml`,
+  `android/gradle.properties`, `README.md`
+- Installer/docs: `InstallerCore.cs`, installer `.csproj`, `README.md`, `BUILD.md`, `README.md`,
+  `SECURITY.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/LOGGING.md`,
+  `docs/SETUP.md`
+
+### Verification
+
+- `python server/tests/smoke.py` against a temp relay: all checks passed, including the six Remote Launch
+  assertions.
+- Agent probe: `bad_code`, `unknown_entry`, allowlisted launch (`ok=True`, PID returned), injected `path`
+  ignored, two `launch` events.
+- `flutter analyze`: no new errors (7 pre-existing info-only lints).
+- `flutter test`: 7 passed.
+- `flutter build apk --release --split-per-abi`: arm64 25.7 MB, armeabi-v7a 21.7 MB, x86_64 28.1 MB.
+- `dotnet build`: 0 errors; installer 3.2.0 payload contains `Sentinel.exe` and `sentinel-key.exe`.
+- Client/server versions: 3.2.0 / 2.2.0 / 2.1.0 / 2.1.0 (21).
+
+### Open items
+
+- Build and install the 3.2.0 APK/agent/installer; publish only after owner approval.
+- The remote launch command requires the phone's 6-digit code even when the device-level 2FA toggle is off.
+- Users who explicitly add `cmd.exe` or a script host to the allowlist have added a shell by choice; the UI
+  recommends application paths or shortcuts.
+
 ## [3.1.0] - 2026-11-27
 
 Installer 3.1.0 · Agent 2.1.0 · Relay 2.0.1 · Phone 2.0.2 (20) · Watch 2.0.1 (12) · Flipper 1.1.0

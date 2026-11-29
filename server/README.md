@@ -4,7 +4,7 @@ Flask + SQLite relay for Sentinel. It stores devices, linked phones/watch, event
 and brokers commands between the PC agent and the mobile clients. It never sees your Windows password and
 cannot unlock the PC on its own.
 
-Version: **2.0.1** (`sentinel_server/config.py`). Protocol: `v1.2`.
+Version: **2.1.0** (`sentinel_server/config.py`). Protocol: `v1.2`.
 
 ## Run
 
@@ -38,6 +38,13 @@ The API lives under `/api/v1`, the status page at `/`. Default port `8765`.
 | `events_per_minute` | Event ingestion cap per device |
 
 Data lives in `storage/sentinel.db` plus `storage/shots/`. Back up that directory.
+
+## Remote Launch metadata
+
+`POST /api/v1/agent/launch-entries` replaces the device's allowlist metadata with `{id, name, icon}` items.
+Paths and arguments are never accepted or stored. `GET /api/v1/devices/<id>/launch-entries` returns the
+metadata to the phone, and `remote_launch` commands are validated against the `launch_entries` table before
+queueing. See [../docs/REMOTE-LAUNCH.md](../docs/REMOTE-LAUNCH.md).
 
 ## Deploy
 

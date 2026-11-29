@@ -14,6 +14,7 @@ Useful entries:
 - `http` - relay calls, status codes and latency
 - `event` - activity events with their detail object
 - `security` - secure lock, codes, USB presence, exit authorization
+- `launch` - Remote Launch success, failure and rejected allowlist IDs
 - `notice` / `warning` / `error` - operator-visible state and failures
 
 The agent never writes the TOTP secret, recovery password hash or DPAPI blob to the log. USB key ids and

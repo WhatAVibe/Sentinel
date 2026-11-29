@@ -174,6 +174,9 @@ public sealed class LocalApiServer : IDisposable
             case ("GET", "/local/status"):
                 return Json(new { device = _host.BuildDeviceSnapshot() });
 
+            case ("GET", "/local/launch-entries"):
+                return Json(new { entries = _host.RemoteLaunch.PublicEntries(_host.Config) });
+
             case ("GET", "/local/events"):
             {
                 long since = long.TryParse(QueryValue(request, "since"), out var s) ? s : 0;

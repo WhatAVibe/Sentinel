@@ -21,6 +21,7 @@ public sealed class AgentHost : IDisposable
     public AgentRuntime Runtime { get; }
     public AdbService Adb { get; }
     public LocalApiServer Local { get; }
+    public RemoteLaunchService RemoteLaunch { get; }
     public DateTime StartedAt { get; } = DateTime.UtcNow;
 
     public int LinkedDevices { get; private set; }
@@ -46,6 +47,8 @@ public sealed class AgentHost : IDisposable
     public event Action<string>? ToastRequested;
 
     private readonly SemaphoreSlim _captureGate = new(1, 1);
+    private readonly SemaphoreSlim _launchSyncGate = new(1, 1);
+    private System.Threading.Timer? _launchSyncTimer;
     private System.Threading.Timer? _awayShotTimer;
     private MessageWindow? _messageWindow;
     private FullscreenMessageWindow? _fullscreenMessage;
@@ -80,6 +83,7 @@ public sealed class AgentHost : IDisposable
         Runtime = new AgentRuntime(this, Api, Config);
         Adb = new AdbService(this);
         Local = new LocalApiServer(this);
+        RemoteLaunch = new RemoteLaunchService(Log);
 
         Runtime.StatusChanged += status => UiState.I.Connection = Config.Paired ? status : "Not paired";
         Api.Trace += line => Log.Write(line.StartsWith("FAILED", StringComparison.OrdinalIgnoreCase) ? "error" : "http", line);
@@ -182,6 +186,40 @@ public sealed class AgentHost : IDisposable
         {
             Runtime.Start();
             _ = PushSettingsAsync();
+            _ = SyncLaunchEntriesAsync();
+            StartLaunchSync();
+        }
+    }
+
+    private void StartLaunchSync()
+    {
+        _launchSyncTimer?.Dispose();
+        _launchSyncTimer = null;
+        if (!Config.Paired) return;
+        _launchSyncTimer = new System.Threading.Timer(
+            _ => _ = SyncLaunchEntriesAsync(),
+            null,
+            TimeSpan.FromSeconds(5),
+            TimeSpan.FromMinutes(2));
+    }
+
+    public async Task SyncLaunchEntriesAsync()
+    {
+        if (!Config.Paired || string.IsNullOrEmpty(Api.Token)) return;
+        if (!await _launchSyncGate.WaitAsync(0).ConfigureAwait(false)) return;
+        try
+        {
+            var entries = RemoteLaunch.PublicEntries(Config);
+            await Api.PostLaunchEntriesAsync(entries, CancellationToken.None).ConfigureAwait(false);
+            Log.Write("info", "launch entries synced", new { count = entries.Count });
+        }
+        catch (Exception ex)
+        {
+            Log.Write("warning", "launch entries sync failed", ex.Message);
+        }
+        finally
+        {
+            _launchSyncGate.Release();
         }
     }
 
@@ -207,6 +245,8 @@ public sealed class AgentHost : IDisposable
     public void Stop()
     {
         StopAwayScreenshotTimer();
+        _launchSyncTimer?.Dispose();
+        _launchSyncTimer = null;
         Runtime.Stop();
         Local.Stop();
         Adb.Stop();
@@ -622,6 +662,47 @@ public sealed class AgentHost : IDisposable
                     PowerActions.MediaPlayPause();
                     return new CommandOutcome(true);
 
+                case "remote_launch":
+                {
+                    if (!VerifyTotp(code)) return new CommandOutcome(false, "bad_code");
+                    var entryId = Arg("entry_id");
+                    var entry = RemoteLaunch.Find(Config, entryId);
+                    if (entry == null)
+                    {
+                        OnActivity(new ActivityEventData
+                        {
+                            Category = "launch",
+                            Severity = "warning",
+                            Title = "Remote launch rejected",
+                            Detail = new()
+                            {
+                                ["entry_id"] = entryId,
+                                ["source"] = source,
+                                ["reason"] = "not_in_local_allowlist"
+                            }
+                        });
+                        return new CommandOutcome(false, "unknown_entry");
+                    }
+
+                    var (ok, error, pid) = RemoteLaunch.Launch(entry);
+                    OnActivity(new ActivityEventData
+                    {
+                        Category = "launch",
+                        Severity = "warning",
+                        Title = ok ? $"Remote launch: {entry.Name}" : "Remote launch failed",
+                        Detail = new()
+                        {
+                            ["entry_id"] = entry.Id,
+                            ["name"] = entry.Name,
+                            ["source"] = source,
+                            ["error"] = error ?? ""
+                        }
+                    });
+                    return ok
+                        ? new CommandOutcome(true, null, new { entry_id = entry.Id, pid })
+                        : new CommandOutcome(false, "launch_failed");
+                }
+
                 case "message":
                 {
                     var text = Arg("text");
@@ -758,7 +839,8 @@ public sealed class AgentHost : IDisposable
         ExecuteCommandAsync(new CommandEnvelope { Id = Guid.NewGuid().ToString("N"), Type = type, Args = args }, "desktop");
 
     private static bool RequiresLinkedDevice(string type) => type is
-        "away_enable" or "lock_screen" or "shutdown" or "restart" or "sleep" or "hibernate" or "logoff";
+        "away_enable" or "lock_screen" or "shutdown" or "restart" or "sleep" or "hibernate" or "logoff"
+        or "remote_launch";
 
     public void SetLinkedDevices(int count)
     {

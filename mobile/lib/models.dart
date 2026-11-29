@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -181,6 +182,29 @@ class Device {
     if (diff.inHours < 24) return '${diff.inHours}h ago';
     return '${diff.inDays}d ago';
   }
+}
+
+class LaunchEntry {
+  final String id;
+  final String name;
+  final String icon;
+
+  const LaunchEntry({required this.id, required this.name, this.icon = ''});
+
+  Uint8List? get iconBytes {
+    if (icon.isEmpty) return null;
+    try {
+      return base64Decode(icon);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  factory LaunchEntry.fromJson(Map<String, dynamic> json) => LaunchEntry(
+        id: asString(json['id']),
+        name: asString(json['name'], 'Application'),
+        icon: asString(json['icon']),
+      );
 }
 
 class ActivityEvent {
@@ -464,7 +488,7 @@ const MethodChannel _deviceChannel = MethodChannel('sentinel/device');
 /// devices show "Samsung SM-S948U1" instead of a generic "Sentinel".
 String sentinelDeviceName = '';
 
-const sentinelAppVersion = '2.0.2';
+const sentinelAppVersion = '2.1.0';
 const sentinelWatchVersion = '2.0.1';
 
 Future<void> loadDeviceName() async {
@@ -506,6 +530,10 @@ class ApiError implements Exception {  final int status;
       case 'clipboard_failed':
       case 'missing_text':
         return 'The PC could not replace its clipboard.';
+      case 'unknown_entry':
+        return 'That app is no longer in the PC\'s Remote Launch list. Refresh the list.';
+      case 'launch_failed':
+        return 'The PC could not start that app. Check the Remote Launch entry on the PC.';
       case 'rate_limited':
         return 'Slow down and try again.';
       case 'encryption_key_required':
