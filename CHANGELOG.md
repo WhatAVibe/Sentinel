@@ -163,10 +163,10 @@ Installer 3.1.0 · Agent 2.1.0 · Relay 2.0.1 · Phone 2.0.2 (20) · Watch 2.0.1
 - Tag `v3.2.0`, commit `8b93785`; 10 assets uploaded.
 - Live `SHA256SUMS.txt` matches the staged checksum file; `latest/download/Sentinel-Setup-3.2.0.exe`
   and `latest/download/Sentinel-Phone-2.1.0.apk` return HTTP 200.
-- Relay deploy is **blocked by vault policy**: `/opt/sentinel/server` is outside the current write roots
-  (`/home/vibe`, `/tmp`, `/etc/nginx/sites-available`, `/etc/systemd/system`). The public relay still
-  reports **2.0.1**. Add `/opt/sentinel/server` to the deploy write roots or deploy it manually, then restart
-  `sentinel.service`.
+- Relay deployed to **2.1.0** on `sentinel.service`: `https://sentinel.whatavibe.net/api/v1/health`
+  reports version `2.1.0`; unauthenticated `/devices/.../launch-entries` returns 401.
+- Installed Windows agent updated to **2.2.0**; `POST /api/v1/agent/launch-entries` returned 200 and the
+  agent is heartbeating as `SentinelAgent/2.2.0`.
 
 ### Open items
 
@@ -175,8 +175,7 @@ Installer 3.1.0 · Agent 2.1.0 · Relay 2.0.1 · Phone 2.0.2 (20) · Watch 2.0.1
   transition is the remaining observation.
 - Only the `SENTINEL.KEY` marker is encrypted. The rest of the USB drive is normal storage; use BitLocker To
   Go if the whole drive needs encryption.
-- The relay update is the only thing preventing Remote Launch from working over the public relay. The
-  installer/agent/phone artifacts are published.
+- The phone APK 2.1.0 is published but was not installed because no A36 test device was attached.
 
 ## [3.0.3] — 2026-11-24
 
