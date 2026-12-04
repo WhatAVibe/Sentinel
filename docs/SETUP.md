@@ -6,8 +6,8 @@ Every component is published on **[Releases](https://github.com/WhatAVibe/Sentin
 
 | Component | Asset |
 |---|---|
-| Windows agent + installer | `Sentinel-Setup-3.2.0.exe` |
-| Windows agent only | `Sentinel-Agent-2.2.0-win-x64.exe` |
+| Windows agent + installer | `Sentinel-Setup-3.2.1.exe` |
+| Windows agent only | `Sentinel-Agent-2.2.1-win-x64.exe` |
 | Phone (Android 8+) | `Sentinel-Phone-2.1.0.apk` |
 | Wear OS 3+ | `Sentinel-Watch-2.0.1.apk` |
 | Relay | `Sentinel-Relay-2.1.0.zip` |

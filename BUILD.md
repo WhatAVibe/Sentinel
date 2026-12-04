@@ -12,8 +12,8 @@ still current.
 
 | Component | Version source | Current |
 |---|---|---|
-| Windows agent | `agent/Sentinel/Services/AgentInfo.cs`, `Sentinel.csproj` | 2.2.0 |
-| Installer | `installer/Sentinel.Installer/InstallerCore.cs`, `.csproj` | 3.2.0 |
+| Windows agent | `agent/Sentinel/Services/AgentInfo.cs`, `Sentinel.csproj` | 2.2.1 (local hotfix, exe 3.2.1.0) |
+| Installer | `installer/Sentinel.Installer/InstallerCore.cs`, `.csproj` | 3.2.1 |
 | Relay | `server/sentinel_server/config.py` | 2.1.0 |
 | Phone app | `mobile/pubspec.yaml` | 2.1.0 (21) |
 | Watch app | `watch/app/build.gradle.kts` | 2.0.1 (12) |
@@ -220,22 +220,21 @@ cd D:\Projects\Sentinel
 git status --short
 git diff --check
 git add <intended files>
-git commit -m "3.2.0: Remote Launch allowlist, phone Apps tab, release docs"
+git commit -m "3.2.1: agent heartbeat survives HTTP timeouts"
 git push origin main
 
-git tag -a v3.2.0 -m "Sentinel 3.2.0"
-git push origin v3.2.0
+git tag -a v3.2.1 -m "Sentinel 3.2.1"
+git push origin v3.2.1
 ```
 
 Release assets:
 
-- `Sentinel Setup 3.2.0.exe`
-- `Sentinel-Agent-2.2.0-win-x64.exe` if publishing the portable agent
-- `Sentinel-Phone-2.1.0.apk`
-- `Sentinel-Watch-2.0.1.apk`
-- `Sentinel-Flipper-1.1.0.fap`
-- `Sentinel-Relay-2.1.0.zip`
+- `Sentinel-Setup-3.2.1.exe` (installer, embeds agent 2.2.1)
+- `Sentinel-Agent-2.2.1-win-x64.exe` (portable agent)
 - `SHA256SUMS.txt`
+
+Relay, phone, watch, Flipper, ESP32 and USB key binaries did not change; leave them on the 3.2.0 release
+rather than re-uploading identical files under new names.
 
 After publishing, fetch the live assets and verify the hashes and version strings. Do not reuse a version
 number for a changed binary.

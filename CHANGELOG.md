@@ -3,6 +3,53 @@
 All notable changes to Sentinel. Versions are per component; the installer/product version is what the
 release tags use.
 
+## [3.2.1] - 2026-12-04
+
+Installer 3.2.1 · Agent 2.2.1 · Relay 2.1.0 · Phone 2.1.0 (21) · Watch 2.0.1 (12) · Flipper 1.1.0
+
+Patch release for the Windows agent heartbeat fix. The installer was rebuilt so the setup ships the fixed
+agent; relay, phone, watch and Flipper are unchanged.
+
+### Fixed
+
+- **Heartbeat loop could die silently after a network timeout.** `HeartbeatLoopAsync` caught
+  `OperationCanceledException` and `return`ed from the loop. `HttpClient` raises `TaskCanceledException`
+  on its 45 s timeout, and that derives from `OperationCanceledException`, so one slow/stalled request
+  permanently stopped heartbeats while the process (and every other loop) kept running. The relay then
+  reported the PC offline with a frozen "last active" time. Observed 2026-12-03: last heartbeat 10:30:21,
+  app offline for 7.4 h with no error logged.
+- The three runtime loops (heartbeat, command, event) now exit only when the runtime token is really
+  cancelled (`when (ct.IsCancellationRequested)`); HTTP timeouts fall through to the error path, which logs
+  and retries on the next interval.
+
+### Changed
+
+- Version bumps: installer 3.2.1, agent 2.2.1. The installer payload was rebuilt so
+  `Sentinel-Setup-3.2.1.exe` carries the fixed agent; relay, phone, watch and Flipper binaries are unchanged
+  and stay on the 3.2.0 release.
+
+### Files touched
+
+- `agent/Sentinel/Services/AgentRuntime.cs`, `agent/Sentinel/Services/AgentInfo.cs`,
+  `agent/Sentinel/Sentinel.csproj`, `installer/Sentinel.Installer/InstallerCore.cs`,
+  `installer/Sentinel.Installer/Sentinel.Installer.csproj`, `BUILD.md`, `README.md`, `SECURITY.md`,
+  `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `installer/README.md`
+
+### Verification
+
+- Rebuilt self-contained agent (`dotnet publish ... -p:PublishSingleFile=true`), replaced
+  `%APPDATA%\Sentinel\Sentinel.exe` (backup `Sentinel.exe.bak_20261203_1805`), restarted; installed
+  exe reports FileVersion 3.2.1.0.
+- `%APPDATA%\Sentinel\logs\agent-20261203.log`: `200 POST /api/v1/agent/heartbeat` every ~10 s and
+  `"connection live"` at 18:01:55 local.
+
+### Open items
+
+- `--supervise` only checks that the agent PID/mutex exists, not heartbeat staleness, so a wedged loop
+  still survives it. Consider a `LastContact` age check (restart runtime after ~60 s) before the next release.
+- Command and event loops share the same timeout semantics; they now recover, but neither surfaces
+  "timed out" distinctly in the log.
+
 ## [3.2.0] - 2026-11-29
 
 Installer 3.2.0 · Agent 2.2.0 · Relay 2.1.0 · Phone 2.1.0 (21) · Watch 2.0.1 (12) · Flipper 1.1.0

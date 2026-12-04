@@ -27,8 +27,8 @@ public sealed class PhoneEntry
 
 public static class InstallerCore
 {
-    public const string ProductVersion = "3.2.0";
-    public const string AgentVersion = "2.2.0";
+    public const string ProductVersion = "3.2.1";
+    public const string AgentVersion = "2.2.1";
     public const string PhoneVersion = "2.1.0";
     public const string WatchVersion = "2.0.1";
     public const string Repository = "https://github.com/WhatAVibe/Sentinel";

@@ -24,8 +24,14 @@ if (-not (Test-Path $agentExe)) { throw "agent publish did not produce Sentinel.
 Write-Host "Building Sentinel Key (Rust)..."
 Push-Location (Join-Path $root "usbkey")
 try {
+    # cargo writes progress to stderr; with $ErrorActionPreference = "Stop",
+    # PowerShell 5.1 turns those lines into a terminating NativeCommandError.
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     cargo build --release --manifest-path $keyProject | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
+    $cargoExit = $LASTEXITCODE
+    $ErrorActionPreference = $previousEap
+    if ($cargoExit -ne 0) { throw "cargo build failed" }
 } finally {
     Pop-Location
 }

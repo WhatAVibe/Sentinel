@@ -328,5 +328,5 @@ or a script host explicitly for that to be possible, and the UI labels this as a
 
 ## Versioning
 
-Agent 2.2.0 · server 2.1.0 · app 2.1.0 · watch 2.0.1, flipper 1.1 · relay protocol v1.2. Breaking API changes bump the protocol and the
+Agent 2.2.1 · server 2.1.0 · app 2.1.0 · watch 2.0.1, flipper 1.1 · relay protocol v1.2. Breaking API changes bump the protocol and the
 `min_payload`/`min_loader` style checks can be mirrored from the Flopware setup if the suite is extended.

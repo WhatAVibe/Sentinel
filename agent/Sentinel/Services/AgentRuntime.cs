@@ -156,7 +156,7 @@ public sealed class AgentRuntime : IDisposable
                 if (Status != "Live") _host.Log.Write("info", "connection live", new { server = _api.BaseUrl });
                 SetStatus("Live");
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 return;
             }
@@ -211,7 +211,7 @@ public sealed class AgentRuntime : IDisposable
                 }
                 if (commands.Count == 0) await SafeDelay(TimeSpan.FromSeconds(1), ct);
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 return;
             }
@@ -263,7 +263,7 @@ public sealed class AgentRuntime : IDisposable
                     _pending.RemoveRange(0, Math.Min(batch.Count, _pending.Count));
                 }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
                 return;
             }

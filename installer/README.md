@@ -1,8 +1,8 @@
 # Sentinel Installer
 
-WPF setup wizard for the Windows agent. Version **3.2.0** (agent 2.2.0, USB key 0.1.0).
+WPF setup wizard for the Windows agent. Version **3.2.1** (agent 2.2.1, USB key 0.1.0).
 
-The published `Sentinel-Setup-3.2.0.exe` is a self-contained single file. It contains the compressed
+The published `Sentinel-Setup-3.2.1.exe` is a self-contained single file. It contains the compressed
 self-contained agent and `sentinel-key.exe`, so a clean Windows 10/11 x64 machine needs nothing
 preinstalled.
 

@@ -13,7 +13,7 @@ Only the latest released versions receive fixes:
 | Relay | 2.1.x |
 | Phone app | 2.1.x |
 | Watch app | 2.0.x |
-| USB key | 0.1.x (agent 2.2.0 bundle) |
+| USB key | 0.1.x (agent 2.2.1 bundle) |
 
 ## Reporting a vulnerability
 
