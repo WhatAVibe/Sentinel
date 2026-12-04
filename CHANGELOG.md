@@ -32,8 +32,8 @@ agent; relay, phone, watch and Flipper are unchanged.
 
 - `agent/Sentinel/Services/AgentRuntime.cs`, `agent/Sentinel/Services/AgentInfo.cs`,
   `agent/Sentinel/Sentinel.csproj`, `installer/Sentinel.Installer/InstallerCore.cs`,
-  `installer/Sentinel.Installer/Sentinel.Installer.csproj`, `BUILD.md`, `README.md`, `SECURITY.md`,
-  `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `installer/README.md`
+  `installer/Sentinel.Installer/Sentinel.Installer.csproj`, `installer/build.ps1`, `BUILD.md`, `README.md`,
+  `SECURITY.md`, `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `installer/README.md`
 
 ### Verification
 
@@ -49,6 +49,17 @@ agent; relay, phone, watch and Flipper are unchanged.
   still survives it. Consider a `LastContact` age check (restart runtime after ~60 s) before the next release.
 - Command and event loops share the same timeout semantics; they now recover, but neither surfaces
   "timed out" distinctly in the log.
+
+### Release
+
+- Published: **https://github.com/WhatAVibe/Sentinel/releases/tag/v3.2.1**
+- Tag `v3.2.1`, commit `838f1a0`; 3 assets uploaded (setup, portable agent, `SHA256SUMS.txt`).
+- Live `SHA256SUMS.txt` matches the staged file and `gh release download` hashes match the staged binaries:
+  `Sentinel-Setup-3.2.1.exe` `cd67a510…`, `Sentinel-Agent-2.2.1-win-x64.exe` `c6f9e3e2…`.
+- `latest/download/Sentinel-Setup-3.2.1.exe` and `latest/download/Sentinel-Agent-2.2.1-win-x64.exe`
+  return HTTP 200.
+- The installed agent was replaced with the release asset; `%APPDATA%\Sentinel\Sentinel.exe` hash matches
+  the asset and heartbeats continue (`200 POST /api/v1/agent/heartbeat`, ~10 s).
 
 ## [3.2.0] - 2026-11-29
 
