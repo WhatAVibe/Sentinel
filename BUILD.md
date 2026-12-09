@@ -239,6 +239,23 @@ rather than re-uploading identical files under new names.
 After publishing, fetch the live assets and verify the hashes and version strings. Do not reuse a version
 number for a changed binary.
 
+## Website
+
+The project site is a static site in `website/` and is independent of the
+component builds:
+
+- Source: `website/index.html`, `website/docs/`, `website/assets/`
+- Preview: `python -m http.server 8772 --directory website`
+- Deploy: `website\deploy.ps1` (stages the tree, verifies hashes, swaps the
+  live directory, and checks the origin)
+- Live: `https://sentinel2fa.xyz` and `https://sentinel2fa.xyz/docs/`
+- Relay: `https://relay.sentinel2fa.xyz` (legacy `sentinel.whatavibe.net` alias)
+- Server root: `/home/vibe/Websites/sentinel`
+
+Nginx, cloudflared and the relay `public_url` are one-time infrastructure
+changes documented in `website/README.md` and `website/infra/`. The deploy
+script only updates the website tree.
+
 ## Related docs
 
 - [docs/USB-KEY.md](docs/USB-KEY.md) - USB presence key design, threat model, CLI and limitations

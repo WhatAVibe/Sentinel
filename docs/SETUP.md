@@ -16,6 +16,9 @@ Every component is published on **[Releases](https://github.com/WhatAVibe/Sentin
 The relay is the only piece that has to be reachable from the internet; the PC and phone connect outbound
 to it. Build from source only if you are changing something — the steps below cover both paths.
 
+> Hosted docs and the public relay: **https://sentinel2fa.xyz/docs/** and **https://relay.sentinel2fa.xyz**.
+> The old `sentinel.whatavibe.net` hostname remains an alias for existing pairings.
+
 ## 1. Relay server
 
 ### Windows (home server / always-on PC)

@@ -1,0 +1,12 @@
+# Merge these hostnames into /etc/cloudflared/config.yml inside `ingress:`,
+# before the final `- service: http_status:404` catch-all.
+#
+# The existing sentinel.whatavibe.net and sentinel.flopware.club rules should
+# stay as direct http://127.0.0.1:8765 aliases for already-paired devices.
+
+  - hostname: sentinel2fa.xyz
+    service: http://127.0.0.1:80
+  - hostname: www.sentinel2fa.xyz
+    service: http://127.0.0.1:80
+  - hostname: relay.sentinel2fa.xyz
+    service: http://127.0.0.1:80

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found - Sentinel</title>
+<meta name="description" content="That Sentinel page does not exist.">
+<meta name="theme-color" content="#07090d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<style>
+  .not-found{min-height:calc(100svh - var(--head));display:flex;align-items:center;padding:48px 0 80px}
+  .not-found .wrap{max-width:760px}
+  .not-found .kicker{margin-bottom:16px}
+  .not-found h1{font-size:clamp(2.6rem,8vw,5rem);margin-bottom:18px}
+  .not-found p{max-width:520px;color:var(--mute);font-size:15px;line-height:1.7}
+  .not-found .hero-actions{margin-top:28px}
+  .not-found .mark{width:58px;height:58px;padding:10px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg-2);margin-bottom:22px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home">
+      <span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span>
+      <span class="brand-word">Sentinel</span>
+      <span class="brand-sub">Self-hosted</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+<main id="main" class="not-found">
+  <div class="wrap">
+    <img class="mark" src="/assets/img/logo-tight.png" alt="">
+    <p class="kicker">404 / Signal lost</p>
+    <h1>This page is offline.</h1>
+    <p>The address does not exist, or it moved when the docs were rebuilt. The relay and the rest of the site are still here.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Back to Sentinel</a>
+      <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+    </div>
+  </div>
+</main>
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

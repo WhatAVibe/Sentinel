@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Host a relay - Sentinel docs</title>
+<meta name="description" content="Run the Sentinel relay yourself with Docker, Linux, Windows, Tailscale, Caddy, nginx or Cloudflare Tunnel. Configure public_url, retention and backups.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/relay.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Host a relay - Sentinel docs">
+<meta property="og:description" content="Own the service your devices connect to. Docker, Linux, Windows, TLS and backups.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/relay.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Host a relay - Sentinel docs">
+<meta name="twitter:description" content="Own the service your devices connect to. Docker, Linux, Windows, TLS and backups.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html" aria-current="page">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Host a relay</span></div>
+        <h1>Own the service your devices connect to.</h1>
+        <p class="docs-lede">The relay is a small Flask + SQLite process. It stores devices, pairing state, events, messages and screenshots, and it never gets the Windows password or the per-PC data key. Run it on a VPS, a home server, Tailscale, or a Cloudflare Tunnel.</p>
+
+        <div class="callout ok">
+          <span class="callout-label">Public relay</span>
+          <p><strong>https://relay.sentinel2fa.xyz</strong> is available for a first pairing and small personal setups. It has no SLA and no account system. For permanent or sensitive use, host your own relay and keep the database backed up.</p>
+        </div>
+
+        <h2 id="requirements">Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Needs</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Relay</strong></td><td>Python 3.10+ (tested on 3.14), Flask 3, SQLite, a small Linux box, VPS or always-on PC.</td></tr>
+              <tr><td><strong>Network</strong></td><td>HTTPS for remote use. Tailscale is the easiest private option. Do not expose plain HTTP with bearer tokens.</td></tr>
+              <tr><td><strong>Storage</strong></td><td>SQLite database plus screenshots under <code>storage/</code>. Retention defaults to 30 days.</td></tr>
+              <tr><td><strong>Port</strong></td><td><code>8765</code> by default.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="docker">Docker quick start</h2>
+        <p>From the repository root, the included compose file publishes the relay and keeps its data in a named volume:</p>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>git clone https://github.com/WhatAVibe/Sentinel.git
+cd Sentinel
+docker compose up -d --build</pre>
+        </div>
+        <p>The volume contains <code>/data/config.json</code> and <code>/data/storage</code>. Edit the config for <code>public_url</code>, retention or alert thresholds, then restart:</p>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>docker compose restart</pre>
+        </div>
+
+        <h2 id="linux">Linux, without Docker</h2>
+        <p>Unzip the relay release, create a virtual environment, install the requirements, and copy the example config:</p>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>sudo mkdir -p /opt/sentinel
+sudo chown "$USER" /opt/sentinel
+# copy the repository's server/ folder into /opt/sentinel
+cd /opt/sentinel
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp config.example.json config.json</pre>
+        </div>
+        <p>Create <code>/etc/systemd/system/sentinel.service</code>:</p>
+        <div class="code">
+          <div class="code-head"><span>systemd</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>[Unit]
+Description=Sentinel relay
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/sentinel
+ExecStart=/opt/sentinel/.venv/bin/python /opt/sentinel/server.py
+Restart=always
+RestartSec=5
+User=sentinel
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target</pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>sudo useradd -r -s /bin/false sentinel
+sudo chown -R sentinel /opt/sentinel
+sudo systemctl enable --now sentinel
+curl http://127.0.0.1:8765/api/v1/health</pre>
+        </div>
+        <div class="callout warn">
+          <span class="callout-label">File descriptors</span>
+          <p>The relay keeps a small SQLite pool. Keep <code>LimitNOFILE=65536</code> in the unit; a burst of reconnects should never exhaust the fd limit.</p>
+        </div>
+
+        <h2 id="windows">Windows relay</h2>
+        <p>The relay also runs on Windows. Install Python 3.10+, then:</p>
+        <div class="code">
+          <div class="code-head"><span>PowerShell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>cd server
+python -m pip install -r requirements.txt
+python server.py</pre>
+        </div>
+        <p>Use NSSM or a Task Scheduler job to keep it running:</p>
+        <div class="code">
+          <div class="code-head"><span>PowerShell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>nssm install SentinelRelay "C:\Python313\python.exe" "C:\Sentinel\server\server.py"
+nssm set SentinelRelay AppDirectory "C:\Sentinel\server"
+nssm start SentinelRelay</pre>
+        </div>
+
+        <h2 id="reachability">Reachability and TLS</h2>
+        <p>The PC and phone must reach the relay. Easiest first:</p>
+        <h3>Tailscale</h3>
+        <p>WireGuard-encrypted, no ports exposed. Use the machine's <code>100.x.y.z</code> address:</p>
+        <div class="code">
+          <div class="code-head"><span>Config</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>{ "public_url": "http://100.64.1.20:8765" }</pre>
+        </div>
+        <h3>Caddy</h3>
+        <p>Caddy handles certificates and WebSockets automatically:</p>
+        <div class="code">
+          <div class="code-head"><span>Caddyfile</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>relay.example.com {
+    reverse_proxy 127.0.0.1:8765
+}</pre>
+        </div>
+        <h3>nginx</h3>
+        <p>Proxy the API and the WebSocket routes with the upgrade headers:</p>
+        <div class="code">
+          <div class="code-head"><span>nginx</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>server {
+    listen 80;
+    server_name relay.example.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8765;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /ws/ {
+        proxy_pass http://127.0.0.1:8765;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    client_max_body_size 64m;
+}</pre>
+        </div>
+        <h3>Cloudflare Tunnel</h3>
+        <p>Point a tunnel hostname at <code>http://127.0.0.1:8765</code> and set <code>public_url</code> to the HTTPS hostname. No inbound port is opened.</p>
+
+        <h2 id="config">Config keys</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>port</code></td><td>8765</td><td>HTTP port.</td></tr>
+              <tr><td><code>public_url</code></td><td>""</td><td>URL used in pairing links and the status page. Set this to your HTTPS relay URL.</td></tr>
+              <tr><td><code>retention_days</code></td><td>30</td><td>Event, audit and screenshot retention. <code>0</code> keeps everything.</td></tr>
+              <tr><td><code>max_upload_mb</code></td><td>32</td><td>Maximum screenshot upload size.</td></tr>
+              <tr><td><code>offline_alert_seconds</code></td><td>300</td><td>Silence before a "went offline" event.</td></tr>
+              <tr><td><code>command_ttl_seconds</code></td><td>120</td><td>Drop queued commands older than this.</td></tr>
+              <tr><td><code>ntfy_url</code>, <code>ntfy_topic</code></td><td>""</td><td>Optional push notifications.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>config.json</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>{
+  "server_name": "Sentinel Relay",
+  "host": "0.0.0.0",
+  "port": 8765,
+  "public_url": "https://relay.example.com",
+  "retention_days": 30,
+  "max_upload_mb": 32
+}</pre>
+        </div>
+
+        <h2 id="backups">Backups</h2>
+        <p>The relay stores everything in <code>storage/</code>. The included tool takes a consistent SQLite online backup, safe while the relay runs:</p>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>python server/tools/backup.py \
+  --config server/config.json \
+  --out /var/backups/sentinel \
+  --keep-days 14</pre>
+        </div>
+        <p>Restoring: stop the relay, replace <code>storage/sentinel.db</code> and <code>storage/shots/</code> from the archive, then start it again. If you lose the database, every PC must be paired again.</p>
+
+        <h2 id="public">The public relay</h2>
+        <p>The hosted relay is <a href="https://relay.sentinel2fa.xyz" target="_blank" rel="noopener">https://relay.sentinel2fa.xyz</a>. It runs the same code as the release with HTTPS, per-device screenshot quotas, capture rate limits and an offline cleanup thread. The legacy hostname <code>sentinel.whatavibe.net</code> remains as an alias for existing pairings.</p>
+        <ul>
+          <li>No SLA and no account system. The relay may be reset, rate-limited or taken offline.</li>
+          <li>The operator sees routing metadata and availability, not encrypted content.</li>
+          <li>Do not use it for anyone else's devices. Abuse or quota bypass can get the relay blocked and the device removed.</li>
+          <li>Keep your own backups and be ready to self-host.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-label">Sensitive use</span>
+          <p>If you need a stable relay, isolated storage or a specific retention period, self-host. A small VPS or an always-on machine is enough.</p>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/docs/getting-started.html"><span>Previous</span><b>Getting started</b></a>
+          <a class="next" href="/docs/api.html"><span>Next</span><b>API reference -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

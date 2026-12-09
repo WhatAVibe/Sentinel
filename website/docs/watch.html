@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wear OS - Sentinel docs</title>
+<meta name="description" content="Pair the Sentinel Wear OS app from your phone, use the four tiles, and add the Sentinel complication. No typing on the watch.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/watch.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Wear OS - Sentinel docs">
+<meta property="og:description" content="The watch app, four tiles, and the Sentinel complication.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/watch.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wear OS - Sentinel docs">
+<meta name="twitter:description" content="The watch app, four tiles, and the Sentinel complication.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html" aria-current="page">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Wear OS</span></div>
+        <h1>Your wrist, without the keyboard.</h1>
+        <p class="docs-lede">The Wear OS app pairs from the phone over the Data Layer, so you never type a relay URL, token or secret on the watch. It gives you the live code, quick actions, four tiles and a complication.</p>
+
+        <div class="callout">
+          <span class="callout-label">Version</span>
+          <p><strong>Sentinel-Watch-2.0.1.apk</strong> for Wear OS 3+ (API 30). Install over Wireless debugging:</p>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Shell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>adb pair &lt;watch-ip&gt;:&lt;pair-port&gt; &lt;code&gt;
+adb connect &lt;watch-ip&gt;:&lt;port&gt;
+adb -s &lt;watch-ip&gt;:&lt;port&gt; install -r Sentinel-Watch-2.0.1.apk</pre>
+        </div>
+
+        <h2 id="pair">Pair from the phone</h2>
+        <ol>
+          <li>Install and open the watch app once so it appears in the launcher.</li>
+          <li>On the phone: <strong>Settings -&gt; Pair a Wear OS watch</strong>.</li>
+          <li>The phone asks the relay for a companion token and sends the relay URL, token, TOTP secret and data key over the Wear OS Data Layer.</li>
+          <li>The watch shows a waiting screen while the link is pending, then opens on the dashboard.</li>
+        </ol>
+        <div class="callout warn">
+          <span class="callout-label">No watch keyboard</span>
+          <p>Do not try to type the relay URL on the watch. The phone is the provisioning path. The data key is sent over Bluetooth from the phone, never through the relay.</p>
+        </div>
+
+        <h2 id="tiles">Tiles</h2>
+        <p>Add them from the watch's tile carousel: <strong>Add tiles -&gt; Sentinel</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tile</th><th>Content</th><th>Buttons</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sentinel dashboard</strong></td><td>Configurable stack: name, status, code, countdown.</td><td>Your choice.</td></tr>
+              <tr><td><strong>Sentinel status</strong></td><td>Name, state and the live code.</td><td>Lock, Unlock.</td></tr>
+              <tr><td><strong>Sentinel actions</strong></td><td>Quick actions only.</td><td>Lock, Unlock, Away, Secure, Shot, Ring, Copy.</td></tr>
+              <tr><td><strong>Sentinel code</strong></td><td>Large code plus countdown.</td><td>None.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Settings -&gt; Tile layout</strong> on the watch picks which rows and buttons appear. Tiles refresh on a 30-second interval requested from the launcher; open the app for a guaranteed live code.</p>
+        <div class="figure-row">
+          <figure class="figure"><img src="/assets/screens/watch-app.png" alt="Sentinel Wear OS app with quick actions" loading="lazy"><figcaption>The watch app: lock, secure lock and away mode.</figcaption></figure>
+          <figure class="figure"><img src="/assets/screens/watch-tile.jpg" alt="Sentinel Wear OS tile with the live code and quick actions" loading="lazy"><figcaption>The all-in-one tile: status, code and buttons.</figcaption></figure>
+        </div>
+
+        <h2 id="complication">Complication</h2>
+        <p>The watch app is also a complication data source. Long-press the face, choose <strong>Customize</strong>, pick a slot, then <strong>Sentinel</strong>.</p>
+        <ul>
+          <li><strong>Label:</strong> Sentinel, with no number.</li>
+          <li><strong>Tap:</strong> opens the app directly on the live code screen.</li>
+          <li><strong>Types:</strong> <code>RANGED_VALUE</code>, <code>SHORT_TEXT</code>, <code>LONG_TEXT</code>.</li>
+        </ul>
+        <p>The code is deliberately not shown on the watch face itself. Wear OS throttles complication providers to a 300-second minimum, so a face-mounted TOTP would be stale most of the time. The home-screen strip, the code tile and the Code screen are live.</p>
+
+        <p>The full watch README, build steps and tile configuration are in <a href="https://github.com/WhatAVibe/Sentinel/tree/main/watch" target="_blank" rel="noopener">watch/README.md</a>.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/phone.html"><span>Previous</span><b>Phone app</b></a>
+          <a class="next" href="/docs/flipper.html"><span>Next</span><b>Flipper Zero -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

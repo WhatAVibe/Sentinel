@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phone app - Sentinel docs</title>
+<meta name="description" content="Install the Sentinel Android app, pair it with your PC, use the second factor offline, and keep the dashboard, widgets and screenshots close.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/phone.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Phone app - Sentinel docs">
+<meta property="og:description" content="The Android app that holds the second factor and controls the PC.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/phone.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone app - Sentinel docs">
+<meta name="twitter:description" content="The Android app that holds the second factor and controls the PC.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html" aria-current="page">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Phone app</span></div>
+        <h1>The phone is the key.</h1>
+        <p class="docs-lede">The Android app holds the second factor and the per-PC data key. It also gives you the live dashboard, screenshots, messages, activity and most quick actions. Pair once, then switch PCs from the app bar.</p>
+
+        <div class="callout">
+          <span class="callout-label">Version</span>
+          <p><strong>Sentinel-Phone-2.1.0.apk</strong> for Android 8.0+. Install with <code>adb install -r Sentinel-Phone-2.1.0.apk</code> or open the APK on the phone.</p>
+        </div>
+
+        <h2 id="pair">Pair the phone</h2>
+        <ol>
+          <li>On the PC, open the pairing window and press <strong>Connect</strong>.</li>
+          <li>On the phone, install the APK, open Sentinel, and choose <strong>Scan QR</strong>.</li>
+          <li>Approve the pending PC request on the phone.</li>
+          <li>Type the six-digit code shown on the phone into the PC prompt. The PC confirms the device and the key stays on the phone.</li>
+        </ol>
+        <p>The QR is required for encrypted PCs because it carries the data key. Typing a URL and the six-character code cannot carry the key and is refused for encrypted devices.</p>
+
+        <h2 id="dashboard">What the app does</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>What you get</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dashboard</strong></td><td>PC name, online state, CPU, memory, session, uptime and last heartbeat.</td></tr>
+              <tr><td><strong>Quick actions</strong></td><td>Lock, screenshot, away mode, display off, restart, shut down, message and sleep.</td></tr>
+              <tr><td><strong>Security</strong></td><td>Live TOTP, secure lock, the code gate for away mode and the device policy.</td></tr>
+              <tr><td><strong>Activity</strong></td><td>Event timeline with paging; the phone keeps the newest page in memory and loads older pages on demand.</td></tr>
+              <tr><td><strong>Shots</strong></td><td>Screenshot gallery with paging, download and remote delete.</td></tr>
+              <tr><td><strong>Widgets</strong></td><td>Status, code and quick-action widgets, plus a Quick Settings lock tile.</td></tr>
+              <tr><td><strong>Direct ADB</strong></td><td>Optional USB or wireless debugging link that bypasses the relay entirely.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="figure-row">
+          <figure class="figure"><img src="/assets/screens/mobile-dashboard.jpg" alt="Sentinel phone dashboard" loading="lazy"><figcaption>Live dashboard and quick actions.</figcaption></figure>
+          <figure class="figure"><img src="/assets/screens/mobile-2fa.jpg" alt="Sentinel phone security tab with a live code" loading="lazy"><figcaption>Security tab with the live code and secure lock.</figcaption></figure>
+        </div>
+
+        <h2 id="multiple">Multiple PCs and phones</h2>
+        <p>A phone can pair with several PCs. Tap the PC name in the app bar, then <strong>Pair another PC</strong>. Each PC keeps its own token and TOTP secret on the phone; switching never mixes data. A single PC can have several phones, and one relay can serve all of them.</p>
+
+        <h2 id="direct">Direct ADB link</h2>
+        <p>The direct link is optional and separate from relay pairing. It is useful when you want a local, relay-free connection for development or a policy that requires a trusted phone on the machine.</p>
+        <ol>
+          <li>On the phone: Settings -&gt; About phone -&gt; tap Build number seven times -&gt; Developer options.</li>
+          <li>Enable <strong>USB debugging</strong> and connect USB, or enable <strong>Wireless debugging</strong> and note the address and pairing code.</li>
+          <li>On the PC: Settings -&gt; <strong>Direct link</strong> -&gt; Enable -&gt; Refresh. For wireless, paste the address and code into Pair, then connect.</li>
+        </ol>
+        <div class="callout warn">
+          <span class="callout-label">Local only</span>
+          <p>Direct ADB is loopback-only and plaintext. It is a local debugging path, not a replacement for the relay when you are away from the PC.</p>
+        </div>
+
+        <p>The full phone README, build steps and signing notes are in <a href="https://github.com/WhatAVibe/Sentinel/tree/main/mobile" target="_blank" rel="noopener">mobile/README.md</a>.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/security.html"><span>Previous</span><b>Security model</b></a>
+          <a class="next" href="/docs/watch.html"><span>Next</span><b>Wear OS -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

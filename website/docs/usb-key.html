@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USB presence key - Sentinel docs</title>
+<meta name="description" content="Use the Sentinel USB presence key to lock the PC on removal or release the secure lock on insert. Enrollment, behavior and limits.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/usb-key.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="USB presence key - Sentinel docs">
+<meta property="og:description" content="Lock on removal or release the secure lock on insert.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/usb-key.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="USB presence key - Sentinel docs">
+<meta name="twitter:description" content="Lock on removal or release the secure lock on insert.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html" aria-current="page">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>USB presence key</span></div>
+        <h1>Carry the key. Leave the PC locked.</h1>
+        <p class="docs-lede">The optional USB presence key is an encrypted, drive-bound marker. Pull it out and the PC can lock itself; plug it back in and the secure lock can release. It is a physical presence check, not a second Windows login.</p>
+
+        <div class="callout">
+          <span class="callout-label">What it is</span>
+          <p>A small Rust companion that writes an encrypted marker bound to a specific USB drive. The agent can watch that drive and react to insertion or removal. It is not a FIDO2 security key and it does not replace your Windows password.</p>
+        </div>
+
+        <h2 id="enroll">Enroll a key</h2>
+        <ol>
+          <li>Open the Windows agent -&gt; <strong>Settings -&gt; USB presence key</strong>.</li>
+          <li>Insert the USB drive you want to use and choose <strong>Enroll</strong>.</li>
+          <li>Pick the behavior: <strong>lock on removal</strong>, <strong>release secure lock on insert</strong>, or both.</li>
+          <li>Save, then test by removing and reinserting the drive while the agent is open.</li>
+        </ol>
+
+        <h2 id="behavior">Behavior</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Key removed</td><td>Optional workstation lock, away mode or secure lock, depending on your policy.</td></tr>
+              <tr><td>Key inserted</td><td>Optional release of the secure lock, or a normal unlock path that still uses 2FA.</td></tr>
+              <tr><td>Wrong drive</td><td>Ignored. The marker is bound to the enrolled drive identity.</td></tr>
+              <tr><td>Missing marker</td><td>No action. The agent does not treat an unenrolled drive as a key.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="limits">Limits</h2>
+        <ul>
+          <li>It cannot unlock the Windows logon screen. A user-mode app cannot type credentials into the secure desktop.</li>
+          <li>It is a convenience and deterrence layer. A local administrator can still bypass software controls.</li>
+          <li>Keep a backup enrollment if the drive can be lost or replaced. A lost key should not lock you out of your own recovery path.</li>
+          <li>The key marker is encrypted; do not clone or hand-edit it.</li>
+        </ul>
+
+        <div class="callout warn">
+          <span class="callout-label">Recovery</span>
+          <p>Test the key before you rely on it. Keep the recovery password and the phone pairing available so a lost or failed drive is not the only path into the machine.</p>
+        </div>
+
+        <p>Enrollment details, the encryption format and the exact lock rules are in <a href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/USB-KEY.md" target="_blank" rel="noopener">docs/USB-KEY.md</a>.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/flipper.html"><span>Previous</span><b>Flipper Zero</b></a>
+          <a class="next" href="/docs/remote-launch.html"><span>Next</span><b>Remote Launch -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

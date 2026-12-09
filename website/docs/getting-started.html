@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting started - Sentinel docs</title>
+<meta name="description" content="Install the Sentinel Windows agent, choose a relay, pair your Android phone, and confirm the second factor in five steps.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/getting-started.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Getting started - Sentinel docs">
+<meta property="og:description" content="Install the Windows agent, choose a relay, pair your phone, and confirm the second factor.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/getting-started.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Getting started - Sentinel docs">
+<meta name="twitter:description" content="Install the Windows agent, choose a relay, pair your phone, and confirm the second factor.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html" aria-current="page">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Getting started</span></div>
+        <h1>From download to paired in five steps.</h1>
+        <p class="docs-lede">You need a Windows PC, an Android phone, and a relay. Use the public relay for a first run, or point Sentinel at one you host. The whole path is a setup file, a QR code, and a six-digit confirmation.</p>
+
+        <div class="callout">
+          <span class="callout-label">Before you start</span>
+          <p><strong>Use your own hardware.</strong> Sentinel is visible remote administration: tray icon, dashboard, logs and settings. It is not a stealth tool. You also need the phone and PC clocks on automatic time, because the second factor is time-based.</p>
+        </div>
+
+        <h2 id="requirements">What you need</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Piece</th><th>Requirement</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Windows PC</strong></td><td>Windows 10/11 x64</td><td>The installer bundles the self-contained agent.</td></tr>
+              <tr><td><strong>Phone</strong></td><td>Android 8.0+</td><td>The phone holds the second factor and the data key.</td></tr>
+              <tr><td><strong>Relay</strong></td><td>HTTPS URL</td><td>Public: <code>https://relay.sentinel2fa.xyz</code>. Or self-host.</td></tr>
+              <tr><td><strong>Network</strong></td><td>Outbound HTTPS</td><td>No port forwarding on the PC. The agent dials out.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="download"><span class="section-num">01</span> Download the current release</h2>
+        <p>Everything ships from GitHub Releases. The builds are unsigned, so Windows SmartScreen will ask you to confirm the publisher.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>File</th><th>Version</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Windows installer</strong></td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Setup-3.2.1.exe">Sentinel-Setup-3.2.1.exe</a></td><td>3.2.1</td></tr>
+              <tr><td>Windows agent only</td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Agent-2.2.1-win-x64.exe">Sentinel-Agent-2.2.1-win-x64.exe</a></td><td>2.2.1</td></tr>
+              <tr><td>Android phone</td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Phone-2.1.0.apk">Sentinel-Phone-2.1.0.apk</a></td><td>2.1.0</td></tr>
+              <tr><td>Wear OS</td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Watch-2.0.1.apk">Sentinel-Watch-2.0.1.apk</a></td><td>2.0.1</td></tr>
+              <tr><td>Relay source</td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/latest/download/Sentinel-Relay-2.1.0.zip">Sentinel-Relay-2.1.0.zip</a></td><td>2.1.0</td></tr>
+              <tr><td>Flipper Zero</td><td><a href="https://github.com/WhatAVibe/Sentinel/releases/download/flipper-v1.1.0/Sentinel-Flipper-1.1.0.fap">Sentinel-Flipper-1.1.0.fap</a></td><td>1.1.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Already have an older install? Run the setup again and choose <strong>Update / Repair</strong>, or replace the portable agent after exiting the tray process with the code.</p>
+
+        <h2 id="relay-choice"><span class="section-num">02</span> Choose the relay</h2>
+        <p>The relay is the only component that has to be reachable from outside. The PC and phone connect outbound to it. For a first run, the public relay is the shortest path:</p>
+        <div class="code">
+          <div class="code-head"><span>Relay URL</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>https://relay.sentinel2fa.xyz</pre>
+        </div>
+        <p>For anything permanent or sensitive, <a href="/docs/relay.html">host your own relay</a>. The public relay has no SLA and no account system; it may be reset or rate-limited. Pairing state lives on the relay, so a reset means re-pairing.</p>
+        <div class="callout warn">
+          <span class="callout-label">Public relay</span>
+          <p>The public relay stores routing metadata (device name, timestamps, event category, message state, screenshot size) and availability. User content is encrypted in 3.x, so the operator cannot read events, messages or screenshots. It can still see that you use it and when your PC is online.</p>
+        </div>
+
+        <h2 id="agent"><span class="section-num">03</span> Install the Windows agent</h2>
+        <p>Run <code>Sentinel-Setup-3.2.1.exe</code> and follow the wizard. The installer bundles the self-contained agent, so a fresh machine needs nothing preinstalled.</p>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Accept the terms and pick a folder</h3><p>The default is under <code>%APPDATA%\Sentinel</code>. Re-running the setup later offers Update / Repair or Uninstall.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Set a recovery password</h3><p>Keep it with your other recovery material. It is not your Windows password and Sentinel never asks for that.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Enter the relay URL</h3><p>Paste <code>https://relay.sentinel2fa.xyz</code> or your own relay, then press <strong>Connect</strong>. The pairing window stays open for the phone step.</p></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Leave the pairing window open</h3><p>It shows a QR code and a six-character code. The next step happens on the phone.</p></div></div>
+        </div>
+        <figure class="figure">
+          <img src="/assets/screens/dashboard-desktop.png" alt="Sentinel Windows agent dashboard with live status, quick actions and recent activity" loading="lazy">
+          <figcaption>The Windows agent dashboard: status, CPU and memory, quick actions and the activity feed.</figcaption>
+        </figure>
+
+        <h2 id="pair"><span class="section-num">04</span> Pair the phone</h2>
+        <p>Install <code>Sentinel-Phone-2.1.0.apk</code> on Android 8.0+ and open it. Then:</p>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Scan the QR</h3><p>On the phone, choose <strong>Scan QR</strong> and point it at the PC pairing window. The QR carries the per-PC data key; this is how encrypted devices pair.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Approve the request</h3><p>The phone approves the pending device. The PC swaps the QR for a six-digit confirmation prompt.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Type the live code on the PC</h3><p>Enter the six-digit code shown on the phone. Nothing on the phone works until this confirmation. The window closes itself when the code is correct.</p></div></div>
+        </div>
+        <div class="callout warn">
+          <span class="callout-label">Do not skip the QR</span>
+          <p>Typing a URL plus the six-character code cannot carry the data key, so the phone refuses that path for encrypted PCs. The QR is the secure first pairing. Use the code path only for an unencrypted or direct-ADB setup.</p>
+        </div>
+        <figure class="figure phone-shot">
+          <img src="/assets/screens/mobile-dashboard.jpg" alt="Sentinel phone dashboard with live status, CPU and memory, and quick actions" loading="lazy">
+          <figcaption>The phone dashboard after pairing: live state, metrics and the same quick actions as the PC.</figcaption>
+        </figure>
+
+        <h2 id="confirm"><span class="section-num">05</span> Confirm and harden</h2>
+        <ul>
+          <li><strong>Test the second factor now.</strong> Open the phone Security tab and compare the code with the PC prompt. If the code is rejected, check automatic time sync on both devices.</li>
+          <li><strong>Turn on Start with Windows.</strong> The agent and its detached supervisor come back after a reboot.</li>
+          <li><strong>Review linked phones.</strong> Phone Settings, or Agent Settings -&gt; Linked phones. Remove anything you do not recognize.</li>
+          <li><strong>Set away-mode timings.</strong> Lock delay, screenshot interval and idle auto-arm are all in the agent settings.</li>
+          <li><strong>Back up the relay.</strong> If you self-host, schedule the SQLite backup tool. Losing the relay database means every PC has to be paired again.</li>
+        </ul>
+        <div class="callout ok">
+          <span class="callout-label">Done</span>
+          <p>You should now have a paired PC and a live second factor. The quick actions work from the phone, the watch, and the Flipper if you add them.</p>
+        </div>
+
+        <h2 id="optional"><span class="section-num">06</span> Optional surfaces</h2>
+        <div class="doc-grid">
+          <a class="doc-card" href="/docs/watch.html"><h3>Wear OS</h3><p>Add the watch from the phone over the Wear OS Data Layer.</p><span>Watch docs -&gt;</span></a>
+          <a class="doc-card" href="/docs/flipper.html"><h3>Flipper Zero</h3><p>Install the FAP, pair over BLE, and carry the code in your pocket.</p><span>Flipper docs -&gt;</span></a>
+          <a class="doc-card" href="/docs/usb-key.html"><h3>USB presence key</h3><p>Lock on removal or release the secure lock on insert.</p><span>USB key docs -&gt;</span></a>
+          <a class="doc-card" href="/docs/remote-launch.html"><h3>Remote Launch</h3><p>Allowlist desktop apps and launch by ID with 2FA.</p><span>Remote Launch docs -&gt;</span></a>
+        </div>
+
+        <h2 id="silent">Advanced: silent install</h2>
+        <p>For a fleet or a scripted setup, the installer accepts unattended flags:</p>
+        <div class="code">
+          <div class="code-head"><span>PowerShell</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>Sentinel Setup.exe --silent --relay https://relay.sentinel2fa.xyz `
+  --recovery &lt;password&gt; --confirm-file &lt;path&gt; --report &lt;path&gt;</pre>
+        </div>
+        <p>See the installer README on GitHub for <code>--auto-confirm</code> and the exact report format.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/"><span>Previous</span><b>Docs overview</b></a>
+          <a class="next" href="/docs/relay.html"><span>Next</span><b>Host your own relay -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

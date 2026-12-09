@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>API reference - Sentinel docs</title>
+<meta name="description" content="Sentinel relay API v1: public pairing, agent and phone endpoints, WebSocket routes, command types and authentication.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/api.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="API reference - Sentinel docs">
+<meta property="og:description" content="The REST and WebSocket surface for Sentinel automation.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/api.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API reference - Sentinel docs">
+<meta name="twitter:description" content="The REST and WebSocket surface for Sentinel automation.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html" aria-current="page">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>API reference</span></div>
+        <h1>The relay is a small, complete API.</h1>
+        <p class="docs-lede">Everything the phone, watch and Windows agent do goes through the same REST and WebSocket surface. Use it for home automation, a custom dashboard, or a client of your own.</p>
+
+        <div class="callout">
+          <span class="callout-label">Base URL</span>
+          <p><strong>Public relay:</strong> <code>https://relay.sentinel2fa.xyz/api/v1</code><br><strong>Self-hosted:</strong> <code>https://your-relay.example.com/api/v1</code></p>
+          <p>All JSON. Timestamps are Unix milliseconds. Errors are HTTP 4xx/5xx with <code>{"error":"snake_case_code"}</code>.</p>
+        </div>
+
+        <h2 id="auth">Authentication</h2>
+        <p>Send a bearer token in the <code>Authorization</code> header. Image and WebSocket URLs may use <code>?token=</code> instead because browsers cannot set headers on those requests.</p>
+        <div class="code">
+          <div class="code-head"><span>HTTP</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>Authorization: Bearer &lt;token&gt;</pre>
+        </div>
+        <p>Tokens are 32 bytes of randomness. The relay stores only SHA-256 hashes. A token is scoped to one device (agent or phone) and cannot be used on another device's routes.</p>
+        <div class="callout warn">
+          <span class="callout-label">HTTPS only</span>
+          <p>Bearer tokens are credentials. Never expose the relay over plain HTTP on the internet. Use Tailscale, a reverse proxy with TLS, or a Cloudflare Tunnel.</p>
+        </div>
+
+        <h2 id="public">Public endpoints</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/health</code></td><td><code>{ok, name, version, time, public_url}</code></td></tr>
+              <tr><td>POST</td><td><code>/pair/request</code></td><td>Pairing code, request token and server info.</td></tr>
+              <tr><td>GET</td><td><code>/pair/status</code></td><td>Pending, approved or claimed state.</td></tr>
+              <tr><td>POST</td><td><code>/pair/lookup</code></td><td>Look up a pending request by code.</td></tr>
+              <tr><td>POST</td><td><code>/pair/approve</code></td><td>Approve the phone and receive the mobile token.</td></tr>
+              <tr><td>POST</td><td><code>/pair/deny</code></td><td>Deny a pending request.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="agent">Agent endpoints</h2>
+        <p>Bearer: agent token. The agent polls commands and pushes state, events and screenshots.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>POST</td><td><code>/agent/heartbeat</code></td><td>State, metrics, version; returns the device and server time.</td></tr>
+              <tr><td>GET</td><td><code>/agent/commands?wait=25</code></td><td>Long-poll for queued commands.</td></tr>
+              <tr><td>POST</td><td><code>/agent/commands/{id}/result</code></td><td>Mark a command done or failed.</td></tr>
+              <tr><td>POST</td><td><code>/agent/events</code></td><td>Up to 500 events per batch.</td></tr>
+              <tr><td>POST</td><td><code>/agent/screenshots</code></td><td>Multipart screenshot upload; <code>enc=1</code> for ciphertext.</td></tr>
+              <tr><td>POST</td><td><code>/agent/state</code></td><td>Update away, lock and settings state.</td></tr>
+              <tr><td>POST</td><td><code>/agent/launch-entries</code></td><td>Replace Remote Launch metadata with IDs and icons only.</td></tr>
+              <tr><td>GET</td><td><code>/agent/phones</code></td><td>List linked phones.</td></tr>
+              <tr><td>DELETE</td><td><code>/agent/phones/{id}</code></td><td>Revoke a phone.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="mobile">Phone endpoints</h2>
+        <p>Bearer: mobile token. These routes are how the app reads state and issues commands.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>GET</td><td><code>/me</code></td><td>Current phone, device, second-factor secret and server info.</td></tr>
+              <tr><td>GET</td><td><code>/devices</code></td><td>List paired PCs without secrets.</td></tr>
+              <tr><td>PATCH</td><td><code>/devices/{id}</code></td><td>Rename or update the device policy.</td></tr>
+              <tr><td>POST</td><td><code>/devices/{id}/command</code></td><td>Queue a command; add <code>code</code> when 2FA is required.</td></tr>
+              <tr><td>POST</td><td><code>/devices/{id}/message</code></td><td>Send a styled message, optionally encrypted.</td></tr>
+              <tr><td>POST</td><td><code>/devices/{id}/companions</code></td><td>Create a watch token for this device (phone only).</td></tr>
+              <tr><td>GET</td><td><code>/devices/{id}/events</code></td><td>Paged event timeline.</td></tr>
+              <tr><td>GET</td><td><code>/devices/{id}/screenshots</code></td><td>Newest-first screenshot metadata.</td></tr>
+              <tr><td>GET</td><td><code>/devices/{id}/screenshots/{sid}/file</code></td><td>PNG, or ciphertext when encrypted.</td></tr>
+              <tr><td>POST</td><td><code>/totp/check</code></td><td>Validate a code and see the seconds remaining.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="websocket">WebSocket routes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Route</th><th>Token</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>/ws/agent?token=...</code></td><td>Agent</td><td>Push commands and state to the PC as they happen.</td></tr>
+              <tr><td><code>/ws/client?token=...</code></td><td>Phone</td><td>Push device events and command results to the app.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When you put the relay behind nginx, proxy <code>/ws/</code> with <code>Upgrade</code> and <code>Connection: upgrade</code>. The <a href="/docs/relay.html#reachability">relay setup page</a> has a complete snippet.</p>
+
+        <h2 id="commands">Command types</h2>
+        <p>The command surface covers the same actions as the app:</p>
+        <div class="code">
+          <div class="code-head"><span>Commands</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>lock, unlock, away_enable, away_disable, screenshot,
+shutdown, restart, sleep, hibernate, logoff,
+screen_off, screen_on, message, media, info,
+cancel_shutdown, alarm, agent_exit, lock_screen,
+unlock_screen, remote_launch, clipboard</pre>
+        </div>
+        <p><strong>Code required:</strong> <code>unlock</code>, <code>away_disable</code>, <code>agent_exit</code>, <code>unlock_screen</code>, <code>remote_launch</code>, and <code>shutdown</code>/<code>restart</code> when the device protects power actions.</p>
+        <p><code>remote_launch</code> accepts <code>{entry_id}</code> only. The relay checks the ID against the device's allowlist and rewrites the queued args; paths and other fields are discarded.</p>
+
+        <h2 id="example">Example</h2>
+        <div class="code">
+          <div class="code-head"><span>curl</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre>curl -X POST https://relay.sentinel2fa.xyz/api/v1/devices/DEV/command \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"message","args":{"text":"Dinner time"}}'</pre>
+        </div>
+        <p>The full contract, every payload and the encryption rules are in <a href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/API.md" target="_blank" rel="noopener">docs/API.md</a>.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/relay.html"><span>Previous</span><b>Host a relay</b></a>
+          <a class="next" href="/docs/security.html"><span>Next</span><b>Security model -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

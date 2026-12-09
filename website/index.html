@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sentinel - Self-hosted remote control for your PC</title>
+<meta name="description" content="Sentinel is open-source, self-hosted remote control for your own Windows PC. Lock it, watch it, and get it back from your phone, watch, or Flipper with a real second factor.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/">
+
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Sentinel - Self-hosted remote control for your PC">
+<meta property="og:description" content="Lock, watch, and act on your own Windows PC from your phone, watch, or Flipper. Open source, self-hosted, with a real second factor that never leaves your device.">
+<meta property="og:url" content="https://sentinel2fa.xyz/">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sentinel - your PC, within reach. A phone dashboard and the Sentinel lock logo on a dark background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sentinel - Self-hosted remote control for your PC">
+<meta name="twitter:description" content="Open-source remote control for your own Windows PC. Real 2FA, end-to-end encrypted records, and a relay you can host yourself.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sentinel",
+  "applicationCategory": "RemoteAccessApplication",
+  "operatingSystem": "Windows 10, Windows 11, Android, Wear OS",
+  "description": "Open-source, self-hosted remote control for your own Windows PC, with a phone-held second factor and relay-blind encryption.",
+  "url": "https://sentinel2fa.xyz/",
+  "downloadUrl": "https://github.com/WhatAVibe/Sentinel/releases/latest",
+  "license": "https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home">
+      <span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span>
+      <span class="brand-word">Sentinel</span>
+      <span class="brand-sub">Self-hosted</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#surfaces">Every surface</a>
+      <a href="#security">Security</a>
+      <a href="/docs/">Docs</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="#overview">Overview</a>
+    <a href="#features">Features</a>
+    <a href="#surfaces">Every surface</a>
+    <a href="#security">Security</a>
+    <a href="#relay">Relay</a>
+    <a href="/docs/">Docs</a>
+    <div class="mobile-actions">
+      <a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Open source / self-hosted / Windows + Android + Wear OS</p>
+        <h1 id="heroTitle">Your PC,<br><span class="accent">within reach.</span></h1>
+        <p class="hero-lede">Sentinel is self-hosted remote control for the Windows PC you own. Lock it, watch it, and get it back from your phone, watch, or Flipper. The second factor stays on your device, and the relay is yours to host.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/docs/getting-started.html">Get started</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+        <div class="hero-meta" aria-label="Supported platforms and license">
+          <span>MIT licensed</span>
+          <span>Windows 10/11</span>
+          <span>Android 8+</span>
+          <span>Wear OS 3+</span>
+          <span>Flipper Zero</span>
+        </div>
+      </div>
+
+      <div class="device-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="/assets/screens/mobile-dashboard.jpg" width="1080" height="1920" alt="Sentinel phone dashboard showing live PC status, CPU and memory, and quick actions">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="platform-strip" aria-label="Technology stack">
+    <div class="wrap platform-inner">
+      <span>Windows agent / .NET 10</span>
+      <span>Phone / Flutter</span>
+      <span>Wear OS / Kotlin</span>
+      <span>Flipper / C</span>
+      <span>Relay / Flask + SQLite</span>
+      <span>USB key / Rust</span>
+      <span>MIT license</span>
+    </div>
+  </div>
+
+  <section class="section" id="overview" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 / Why Sentinel</p>
+          <h2 id="overviewTitle">Remote control without the cloud account.</h2>
+        </div>
+        <p class="lede">Sentinel pairs a small Windows agent with a phone app that holds the second factor. The relay moves encrypted records; your PC does the work, and you choose where it connects.</p>
+      </div>
+      <div class="section-body feature-grid" id="features">
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+          <div><h3>Lock with a real second factor</h3><p>The secure lock covers every monitor, swallows shortcuts, and needs the live TOTP code to release. The agent checks the code locally as well as the relay.</p></div>
+        </article>
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 21h10M8 9h8M8 13h5"/></svg></span>
+          <div><h3>See every display</h3><p>Pull a screenshot of all connected monitors, browse the archive, and delete captures remotely. The relay stores the ciphertext and size, not viewable pixels.</p></div>
+        </article>
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+          <div><h3>Away mode that leaves a trail</h3><p>Arm monitoring without locking the screen. Windows, apps, network, USB, sessions and optional activity are recorded for the timeline while you are gone.</p></div>
+        </article>
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v9M12 3 8 7M12 3l4 4"/><path d="M7 12h10v8H7z"/></svg></span>
+          <div><h3>Act from anywhere</h3><p>Lock, display off, sleep, restart, shut down, cancel shutdown, ring the PC, or push a styled message. Every action is logged and reported back.</p></div>
+        </article>
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="m8 14 2 2-2 2M13 18h3"/></svg></span>
+          <div><h3>Remote Launch, tightly scoped</h3><p>Allowlist desktop apps with extracted icons. The phone sends an ID, not a path; the agent validates locally and still requires a 2FA code.</p></div>
+        </article>
+        <article class="feature">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/><path d="M5.5 5.5 4 4M18.5 5.5 20 4M12 3V1"/></svg></span>
+          <div><h3>Hardware and presence keys</h3><p>Unlock local access with a FIDO2 key, or use the optional USB presence key to lock on removal and release the secure lock on insert.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="surfaces" aria-labelledby="surfacesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 / Every surface</p>
+          <h2 id="surfacesTitle">One system. Every device you already carry.</h2>
+        </div>
+        <p class="lede">The same relay, the same pairing, the same second factor. Pick the surface that fits the moment, then switch without losing the session.</p>
+      </div>
+      <div class="section-body device-grid">
+        <a class="device-card" href="/docs/getting-started.html#agent">
+          <span class="device-thumb"><img src="/assets/screens/dashboard-desktop.png" alt="Sentinel Windows agent dashboard with live status, quick actions and recent activity" loading="lazy"></span>
+          <span class="device-info"><h3>Windows agent</h3><p>Status, quick actions, activity feed and settings on the PC itself.</p><span>Windows 10/11 / .NET 10</span></span>
+        </a>
+        <a class="device-card" href="/docs/phone.html">
+          <span class="device-thumb"><img src="/assets/screens/mobile-2fa.jpg" alt="Sentinel Android security tab with a live second-factor code and secure lock controls" loading="lazy"></span>
+          <span class="device-info"><h3>Phone app</h3><p>Live status, the second factor, screenshots and every action.</p><span>Android 8+ / Flutter</span></span>
+        </a>
+        <a class="device-card" href="/docs/watch.html">
+          <span class="device-thumb"><img src="/assets/screens/watch-app.png" alt="Sentinel Wear OS app with lock, secure lock and away mode buttons" loading="lazy"></span>
+          <span class="device-info"><h3>Wear OS</h3><p>Lock, secure lock and away mode from your wrist, plus tiles.</p><span>Wear OS 3+ / Kotlin</span></span>
+        </a>
+        <a class="device-card" href="/docs/flipper.html">
+          <span class="device-thumb"><img src="/assets/screens/Flipper2FA.jpg" alt="Sentinel Flipper Zero 2FA panel with a large code and countdown bar" loading="lazy"></span>
+          <span class="device-info"><h3>Flipper Zero</h3><p>A pocket keypad with the live code, over BLE through your phone.</p><span>Flipper / C / BLE</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="securityTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 / Security</p>
+          <h2 id="securityTitle">The host can move data. It cannot read it.</h2>
+        </div>
+        <p class="lede">Events, messages and screenshots are encrypted on the PC with AES-256-GCM. The relay stores ciphertext and routing metadata; the key reaches your phone through the pairing QR and never goes through the relay.</p>
+      </div>
+      <div class="section-body security-grid">
+        <figure class="shot-frame">
+          <img src="/assets/screens/secure-lock.png" alt="Sentinel secure lock overlay asking for a six-digit code from the phone" loading="lazy">
+          <figcaption class="shot-caption"><span>Secure lock / every monitor</span><span class="pill live">2FA required</span></figcaption>
+        </figure>
+        <div>
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Encryption</dt><dd>AES-256-GCM, per-PC data key, bound per record type.</dd></div>
+            <div class="spec-row"><dt>Second factor</dt><dd>TOTP, 30-second step, checked by the relay and the agent.</dd></div>
+            <div class="spec-row"><dt>Secrets</dt><dd>DPAPI on Windows, Android Keystore on the phone.</dd></div>
+            <div class="spec-row"><dt>Tokens</dt><dd>32-byte random tokens; only SHA-256 hashes stored on the relay.</dd></div>
+            <div class="spec-row"><dt>Pairing</dt><dd>QR carries the key; a 6-digit code confirms the device.</dd></div>
+            <div class="spec-row"><dt>Scope</dt><dd>Visible remote administration for hardware you own. No stealth mode.</dd></div>
+          </dl>
+          <p style="margin-top:18px"><a class="text-link" href="/docs/security.html">Read the security model -></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="relay" aria-labelledby="relayTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 / Relay</p>
+          <h2 id="relayTitle">Use ours to test. Host your own to keep it.</h2>
+        </div>
+        <p class="lede">The relay is a small Flask + SQLite service. Run it on a VPS, a home server, Tailscale, or a Cloudflare Tunnel. The public relay is there for a first pairing, not as a permanent home.</p>
+      </div>
+      <div class="section-body relay-grid">
+        <div class="code">
+          <div class="code-head"><span>Relay / Docker</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+          <pre><span class="c"># Clone the project and start the relay</span>
+git clone https://github.com/WhatAVibe/Sentinel.git
+cd Sentinel
+docker compose up -d --build
+
+<span class="c"># The relay listens on :8765 by default</span>
+<span class="c"># Put it behind TLS before you use it remotely</span></pre>
+        </div>
+        <div class="relay-card">
+          <h3>Public relay</h3>
+          <p>For a first pairing or a small personal setup. No account, no SLA, and it may be reset. Use a relay you control for anything sensitive.</p>
+          <div class="relay-url"><a href="https://relay.sentinel2fa.xyz" target="_blank" rel="noopener">https://relay.sentinel2fa.xyz</a><span class="pill relay">API v1</span></div>
+          <div class="relay-status"><span class="relay-live" data-relay-status>Checking relay</span><span>Encrypted records only</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:18px">
+            <a class="btn btn-ghost" href="/docs/relay.html">Host your own</a>
+            <a class="btn btn-ghost" href="/docs/api.html">API docs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="oss" aria-labelledby="ossTitle">
+    <div class="wrap">
+      <div class="oss-card">
+        <div class="oss-copy">
+          <div class="oss-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            <span>Open source / MIT</span>
+          </div>
+          <h2 id="ossTitle">Open source, end to end.</h2>
+          <p>Sentinel is MIT licensed. The Windows agent, relay, phone app, watch app, Flipper app and USB key live in one repository. No accounts, no subscriptions, no telemetry. Read it, build it, or change it.</p>
+          <div class="oss-tags">
+            <span>.NET 10</span><span>Flask</span><span>SQLite</span><span>Flutter</span><span>Kotlin</span><span>C</span><span>Rust</span>
+          </div>
+        </div>
+        <div class="oss-actions">
+          <a class="btn btn-primary" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">Star on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Download 3.2.1</a>
+          <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="/assets/img/logo-tight.png" alt="" width="26" height="26">
+          <span>Sentinel</span>
+        </div>
+        <p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="#overview">Overview</a>
+          <a href="#features">Features</a>
+          <a href="#surfaces">Every surface</a>
+          <a href="#security">Security</a>
+          <a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a>
+        </div>
+        <div class="foot-col">
+          <h4>Docs</h4>
+          <a href="/docs/getting-started.html">Getting started</a>
+          <a href="/docs/relay.html">Relay setup</a>
+          <a href="/docs/api.html">API reference</a>
+          <a href="/docs/phone.html">Phone app</a>
+          <a href="/docs/faq.html">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>Project</h4>
+          <a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+          <a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a>
+          <a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>SENTINEL / OPEN SOURCE / MIT</span>
+      <span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

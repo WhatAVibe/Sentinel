@@ -3,6 +3,57 @@
 All notable changes to Sentinel. Versions are per component; the installer/product version is what the
 release tags use.
 
+## [Website] - 2026-12-09
+
+### Added
+
+- A full static project site in `website/` for **https://sentinel2fa.xyz**, with a
+  product page, real app screenshots, a docs hub and dedicated pages for
+  getting started, relay hosting, the API, security, phone, watch, Flipper,
+  USB key, Remote Launch and troubleshooting.
+- The site uses the application's dark surface, blue primary and green live
+  state, the cropped Sentinel lock mark, a favicon/apple touch icon/manifest,
+  and a generated 1200x630 OG card.
+- `website/deploy.ps1` stages and hash-verifies the tree before swapping
+  `/home/vibe/Websites/sentinel`.
+
+### Changed
+
+- The public relay is now **https://relay.sentinel2fa.xyz**; the relay config
+  `public_url` and `server_name` were updated. `sentinel.whatavibe.net` remains
+  an alias for existing pairings.
+- Nginx serves the landing page at `sentinel2fa.xyz`, redirects
+  `www.sentinel2fa.xyz` to the apex, proxies `/relay-health`, and
+  reverse-proxies `relay.sentinel2fa.xyz` to `127.0.0.1:8765` with WebSocket
+  upgrade headers.
+- Cloudflared ingress now includes `sentinel2fa.xyz`, `www.sentinel2fa.xyz`
+  and `relay.sentinel2fa.xyz`.
+- README, `BUILD.md` and `docs/SETUP.md` now link the website, docs and new
+  relay URL.
+
+### Verification
+
+- All 13 site pages were rendered at 1366x900 and 390x844; no horizontal
+  overflow, broken images or bad anchors. The mobile header drawer and docs
+  sidebar were exercised separately.
+- Live checks on `https://sentinel2fa.xyz/`, `https://sentinel2fa.xyz/docs/`,
+  the OG image and `https://relay.sentinel2fa.xyz/api/v1/health` return 200.
+- The relay health response reports `name: Sentinel Relay` and
+  `public_url: https://relay.sentinel2fa.xyz`; the legacy
+  `sentinel.whatavibe.net` alias still answers.
+- Cloudflared restarted with four registered tunnel connections after the
+  ingress update.
+- Live DNS: `sentinel2fa.xyz`, `www.sentinel2fa.xyz` and
+  `relay.sentinel2fa.xyz` resolve through Cloudflare to the tunnel. The
+  landing page, all 11 docs pages, the OG image and relay health return 200;
+  unknown paths return the branded 404; `www` 301s to the apex.
+- The accidental `*.flopware.club` CNAMEs were removed with the Cloudflare
+  API token embedded in the server certificate.
+
+### Open items
+
+- None. The site and relay are live on `sentinel2fa.xyz`.
+
 ## [3.2.1] - 2026-12-04
 
 Installer 3.2.1 · Agent 2.2.1 · Relay 2.1.0 · Phone 2.1.0 (21) · Watch 2.0.1 (12) · Flipper 1.1.0

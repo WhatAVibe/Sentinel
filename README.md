@@ -20,6 +20,8 @@ Lock it, watch it, message it, and get it back — without a cloud account.
 
 [Download](#download) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [Security](#security-model) · [Customization](#customization) · [Docs](#documentation) · [Troubleshooting](#troubleshooting)
 
+**Website:** [sentinel2fa.xyz](https://sentinel2fa.xyz) · **Docs:** [sentinel2fa.xyz/docs](https://sentinel2fa.xyz/docs/) · **Public relay:** [relay.sentinel2fa.xyz](https://relay.sentinel2fa.xyz)
+
 </div>
 
 > [!IMPORTANT]
@@ -53,9 +55,13 @@ Sentinel-Watch-2.0.1.apk`. The relay is a plain folder — unzip it and follow
 
 ## Public relay
 
-There is a hosted relay for testing at **https://sentinel.whatavibe.net**. It runs the same code as
+There is a hosted relay for testing at **https://relay.sentinel2fa.xyz**. The old
+`https://sentinel.whatavibe.net` hostname remains as an alias for existing pairings. It runs the same code as
 `Sentinel-Relay-2.1.0.zip`, with HTTPS, per-device screenshot quotas (500 images / 1 GB, oldest deleted),
 5 manual captures per 30 minutes, an event ingestion cap, and an offline cleanup thread.
+
+The project site and the same setup guide live at **https://sentinel2fa.xyz** and
+**https://sentinel2fa.xyz/docs/**.
 
 **What it is good for:** trying Sentinel without a VPS, a small number of personal PCs, phones and watches,
 and a relay that is already reachable from outside your LAN.
@@ -577,7 +583,7 @@ screen are always live.
 | Linked phones | Phone → Settings, or Agent → Settings → Linked phones |
 | Watch tile layout | Watch → Settings → Tile layout |
 | Relay behavior | `server/config.json` |
-| Branding | Replace `Logo.jpg` in the repository root |
+| Branding | Replace `Logo.jpg` for the app; replace `Logo.png` and regenerate the website mark, icons and OG card for the site |
 
 Common relay keys:
 
@@ -609,6 +615,7 @@ Common relay keys:
 
 | Document | What's inside |
 |---|---|
+| [sentinel2fa.xyz/docs](https://sentinel2fa.xyz/docs/) | Hosted quick start, relay guide, API reference and client docs |
 | [docs/SETUP.md](docs/SETUP.md) | Step-by-step install, tunnels, ADB direct link, pairing |
 | [docs/USB-KEY.md](docs/USB-KEY.md) | USB presence key: enrollment, encryption, secure-lock rules, limitations |
 | [docs/REMOTE-LAUNCH.md](docs/REMOTE-LAUNCH.md) | Remote Launch allowlist, ID-only command flow, icons, security limits |
@@ -617,6 +624,7 @@ Common relay keys:
 | [docs/API.md](docs/API.md) | REST endpoints, payloads, errors |
 | [docs/ENCRYPTION.md](docs/ENCRYPTION.md) | Relay-blind encryption design, key handshake, quotas |
 | [docs/LOGGING.md](docs/LOGGING.md) | Agent and USB key logs, rotation, diagnostics, privacy |
+| [website/README.md](website/README.md) | Website source, local preview, deploy, nginx/cloudflared and DNS notes |
 | [BUILD.md](BUILD.md) | Build, verify and release checklist (no push without owner approval) |
 | [CHANGELOG.md](CHANGELOG.md) | Release history and upgrade notes |
 | [flipper/README.md](flipper/README.md) | Flipper build, BLE setup, line protocol, WiFi board |
@@ -634,6 +642,7 @@ Sentinel/
 ├─ flipper/    Flipper Zero app — C, BLE serial bridge (+ optional ESP32 sketch)
 ├─ server/     Flask relay — SQLite, REST + WebSocket, screenshots
 ├─ installer/  Windows setup wizard and uninstaller entry
+├─ website/    Static project site and docs - sentinel2fa.xyz
 └─ docs/       Setup, security, architecture, API, screenshots
 ```
 

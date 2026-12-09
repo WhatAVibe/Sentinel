@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security model - Sentinel docs</title>
+<meta name="description" content="How Sentinel protects a PC: relay-blind AES-256-GCM, device-held TOTP, secure lock, hashed tokens and the limits of user-mode software.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/security.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Security model - Sentinel docs">
+<meta property="og:description" content="Relay-blind encryption, device-held 2FA, secure lock and the real limits.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/security.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security model - Sentinel docs">
+<meta name="twitter:description" content="Relay-blind encryption, device-held 2FA, secure lock and the real limits.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html" aria-current="page">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Security model</span></div>
+        <h1>What Sentinel protects, and what it does not.</h1>
+        <p class="docs-lede">Sentinel is designed to protect a PC against casual access while you are away: a roommate, a coworker, an unlocked machine in an office. It is not a defence against a local administrator, malware already on the PC, or someone with physical access to the disk.</p>
+
+        <div class="callout danger">
+          <span class="callout-label">Responsible use</span>
+          <p>Sentinel is visible remote administration for hardware you own. It has no stealth mode, no hidden install and no self-propagation. Monitoring another person without their knowledge is illegal in most places. Do not do it.</p>
+        </div>
+
+        <h2 id="encryption">Relay-blind encryption</h2>
+        <p>Since 3.0.0, events, messages and screenshots are encrypted on the PC with a per-PC 32-byte data key. The cipher is AES-256-GCM, with additional authenticated data bound per record type. The relay stores ciphertext and never receives the key.</p>
+        <p>The key reaches a phone only through the pairing QR. The watch gets it from the phone over the Wear OS Data Layer. The relay never sees it, so a relay operator, including someone hosting a relay for other people, cannot read your activity, messages or screenshots.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Relay can see</th><th>Relay cannot see</th></tr></thead>
+            <tbody>
+              <tr><td>Device name and timestamps</td><td>Message text or screenshots</td></tr>
+              <tr><td>Event category and severity</td><td>Window titles, app names or activity detail</td></tr>
+              <tr><td>Message direction and status</td><td>The per-PC data key</td></tr>
+              <tr><td>Screenshot size, dimensions and count</td><td>Your Windows password</td></tr>
+              <tr><td>Relay-generated alerts (offline, low disk, low battery)</td><td>Decrypted screen contents</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <span class="callout-label">Encrypted mode is strict</span>
+          <p>For devices paired with <code>enc_required</code>, plaintext event batches, screenshots without <code>enc=1</code>, and plaintext message content are rejected. A mixed event batch stores nothing. Use a current client; older plaintext clients cannot write to an encrypted device.</p>
+        </div>
+
+        <h2 id="totp">The second factor</h2>
+        <p>Sentinel uses RFC 6238 TOTP: SHA-1, six digits, a 30-second step and a plus or minus one step window. The code comes from the app's Security tab, any authenticator app, or the watch.</p>
+        <ul>
+          <li><strong>Verified twice.</strong> The relay rejects a bad code, and the agent checks the same code itself before disarming. A compromised relay cannot unlock the PC alone.</li>
+          <li><strong>Required for</strong> leaving away mode, releasing the secure lock, removing a linked phone, exiting the agent, un-pairing the PC, and optionally shutdown or restart.</li>
+          <li><strong>Offline-capable.</strong> The phone and watch generate the code locally; the relay is not needed to read it.</li>
+          <li><strong>Clock-sensitive.</strong> Keep automatic time sync on. A drifted clock is the most common cause of a rejected code.</li>
+        </ul>
+
+        <h2 id="secure-lock">Secure lock</h2>
+        <p>Secure lock covers the whole virtual desktop with your wallpaper, keeps a 2FA card on the primary monitor, and takes over input.</p>
+        <ul>
+          <li>The overlay is topmost, refuses close events, and re-raises itself after the Windows secure desktop closes.</li>
+          <li>A low-level hook swallows every key except digits, backspace, enter and tab while the overlay has focus.</li>
+          <li><kbd>Win</kbd>, <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Alt</kbd>+<kbd>F4</kbd>, <kbd>Ctrl</kbd>+<kbd>Esc</kbd> and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> are blocked.</li>
+          <li>Unlock with the code on the PC, or from the phone or watch. The lock state survives a supervisor relaunch.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-label">Windows limitation</span>
+          <p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> cannot be blocked by any user-mode app. That is the Windows secure attention sequence. The lock comes back when you return. This is deterrence, not a kernel-level kiosk.</p>
+        </div>
+
+        <h2 id="kill">Kill protection</h2>
+        <p>The agent starts a detached supervisor in its own process tree. If the agent disappears without a DPAPI-signed authorized-exit marker, the supervisor relaunches it. Windows Task Manager -&gt; End task on the agent no longer disables Sentinel.</p>
+        <p>A local administrator can still kill both processes. Treat this as deterrence, not an immutable service.</p>
+
+        <h2 id="tokens">Tokens and secrets</h2>
+        <ul>
+          <li>32-byte random tokens; only SHA-256 hashes are stored on the relay.</li>
+          <li>Pairing codes are six characters, valid for ten minutes, single-use and rate-limited.</li>
+          <li>Agent secrets are encrypted with Windows DPAPI for the current user; phone secrets live in the Android Keystore.</li>
+          <li>Every <code>/devices/&lt;id&gt;</code> route checks the token against the device. WebSocket pushes are scoped per device.</li>
+          <li>Pairing requires the 6-digit TOTP confirmation, and repeated failures lock out.</li>
+          <li>Screenshots and events are quota-capped so a buggy or malicious client cannot fill the disk.</li>
+        </ul>
+
+        <h2 id="remote-unlock">Remote unlock is not a Windows login</h2>
+        <p>Windows does not let a user-mode app type credentials into the secure logon desktop. Sentinel's "unlock" means: verify the code, leave away mode, wake the display, dismiss the screensaver. If you enabled lock workstation after a delay, you still type your Windows password at the keyboard. Sentinel never stores it.</p>
+
+        <h2 id="more">More detail</h2>
+        <div class="doc-grid">
+          <a class="doc-card" href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/SECURITY.md" target="_blank" rel="noopener"><h3>Threat model</h3><p>The full security document, hardening checklist and known limits.</p><span>GitHub -&gt;</span></a>
+          <a class="doc-card" href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/ENCRYPTION.md" target="_blank" rel="noopener"><h3>Encryption design</h3><p>Key handshake, AAD binding, record formats and quota behavior.</p><span>GitHub -&gt;</span></a>
+          <a class="doc-card" href="/docs/relay.html"><h3>Relay hosting</h3><p>Keep the relay on a host you control and back up the database.</p><span>Relay docs -&gt;</span></a>
+          <a class="doc-card" href="/docs/faq.html"><h3>Troubleshooting</h3><p>Rejected codes, re-pair, black screenshots and the common failures.</p><span>FAQ -&gt;</span></a>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/docs/api.html"><span>Previous</span><b>API reference</b></a>
+          <a class="next" href="/docs/phone.html"><span>Next</span><b>Phone app -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sentinel documentation</title>
+<meta name="description" content="Set up the Sentinel Windows agent, pair a phone, host your own relay, and understand the security model. Step-by-step docs for every surface.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Sentinel documentation">
+<meta property="og:description" content="Step-by-step setup, relay hosting, security and API reference for Sentinel.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sentinel documentation">
+<meta name="twitter:description" content="Step-by-step setup, relay hosting, security and API reference for Sentinel.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home">
+      <span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span>
+      <span class="brand-word">Sentinel</span>
+      <span class="brand-sub">Self-hosted</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#overview">Overview</a>
+      <a href="/#features">Features</a>
+      <a href="/#surfaces">Every surface</a>
+      <a href="/#security">Security</a>
+      <a href="/docs/" class="is-active">Docs</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a>
+    <a href="/#features">Features</a>
+    <a href="/#surfaces">Every surface</a>
+    <a href="/#security">Security</a>
+    <a href="/#relay">Relay</a>
+    <a href="/docs/">Docs</a>
+    <div class="mobile-actions">
+      <a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group">
+          <h2>Start here</h2>
+          <a href="/docs/" aria-current="page">Overview</a>
+          <a href="/docs/getting-started.html">Getting started</a>
+          <a href="/docs/faq.html">Troubleshooting</a>
+        </div>
+        <div class="docs-group">
+          <h2>Relay</h2>
+          <a href="/docs/relay.html">Host a relay</a>
+          <a href="/docs/api.html">API reference</a>
+        </div>
+        <div class="docs-group">
+          <h2>Clients</h2>
+          <a href="/docs/phone.html">Phone app</a>
+          <a href="/docs/watch.html">Wear OS</a>
+          <a href="/docs/flipper.html">Flipper Zero</a>
+          <a href="/docs/usb-key.html">USB key</a>
+          <a href="/docs/remote-launch.html">Remote Launch</a>
+        </div>
+        <div class="docs-group">
+          <h2>Security</h2>
+          <a href="/docs/security.html">Security model</a>
+        </div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><span>Docs</span></div>
+        <h1>Everything you need to run Sentinel.</h1>
+        <p class="docs-lede">Set up the Windows agent, pair a phone, host the relay yourself, and understand exactly what the software can and cannot do. Start with the quick path, then go as deep as you need.</p>
+
+        <div class="docs-search">
+          <input id="docsSearch" type="search" placeholder="Filter docs: relay, pairing, watch, encryption..." aria-label="Filter documentation">
+        </div>
+
+        <div class="doc-grid">
+          <a class="doc-card" href="/docs/getting-started.html">
+            <h3>Getting started</h3>
+            <p>The full first-run path: download, choose a relay, install the agent, pair your phone, and confirm the second factor.</p>
+            <span>Start here -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/relay.html">
+            <h3>Host your own relay</h3>
+            <p>Docker, Linux, Windows, Tailscale, Caddy, nginx and Cloudflare Tunnel. Own the service your devices connect to.</p>
+            <span>Relay setup -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/phone.html">
+            <h3>Phone app</h3>
+            <p>Pair, switch PCs, use the second factor offline, pull screenshots, and keep widgets and Quick Settings close.</p>
+            <span>Phone docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/watch.html">
+            <h3>Wear OS</h3>
+            <p>Pair from the phone, use the four tiles and the complication, and keep the live code on your wrist.</p>
+            <span>Watch docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/flipper.html">
+            <h3>Flipper Zero</h3>
+            <p>Install the BLE bridge, pair it from the phone, and use the Flipper as a pocket keypad for the live code.</p>
+            <span>Flipper docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/security.html">
+            <h3>Security model</h3>
+            <p>Relay-blind AES-256-GCM encryption, local TOTP verification, secure lock limits, tokens and the threat model.</p>
+            <span>Security docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/api.html">
+            <h3>API reference</h3>
+            <p>The REST and WebSocket surface for automation: devices, commands, events, screenshots and pairing.</p>
+            <span>API docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/usb-key.html">
+            <h3>USB presence key</h3>
+            <p>Enroll a drive-bound key that locks the PC on removal or releases the secure lock on insert.</p>
+            <span>USB key docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/remote-launch.html">
+            <h3>Remote Launch</h3>
+            <p>Allowlist desktop apps with extracted icons. ID-only commands, local path checks and 2FA.</p>
+            <span>Remote Launch docs -&gt;</span>
+          </a>
+          <a class="doc-card" href="/docs/faq.html">
+            <h3>Troubleshooting</h3>
+            <p>The common failures: unreachable relay, re-pair, code drift, black screenshots, watch tiles and clock skew.</p>
+            <span>FAQ -&gt;</span>
+          </a>
+          <a class="doc-card" href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/SETUP.md" target="_blank" rel="noopener">
+            <h3>Full setup guide</h3>
+            <p>The repository document with every platform note, build command and optional edge case.</p>
+            <span>GitHub -&gt;</span>
+          </a>
+          <a class="doc-card" href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/API.md" target="_blank" rel="noopener">
+            <h3>Full API contract</h3>
+            <p>The complete endpoint table, payloads, error codes and encryption notes from the repository.</p>
+            <span>GitHub -&gt;</span>
+          </a>
+        </div>
+
+        <div class="callout ok" style="margin-top:26px">
+          <span class="callout-label">Quick facts</span>
+          <p><strong>Public relay:</strong> <code>https://relay.sentinel2fa.xyz</code> &nbsp; <strong>Current release:</strong> <code>3.2.1</code> &nbsp; <strong>License:</strong> MIT &nbsp; <strong>Platforms:</strong> Windows 10/11, Android 8+, Wear OS 3+, Flipper Zero.</p>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/"><span>Back to</span><b>Sentinel home</b></a>
+          <a class="next" href="/docs/getting-started.html"><span>Next</span><b>Getting started -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div>
+        <p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

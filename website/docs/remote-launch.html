@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remote Launch - Sentinel docs</title>
+<meta name="description" content="Sentinel Remote Launch: allowlist desktop apps, extract icons, launch by ID with 2FA. Paths stay on the PC.">
+<meta name="theme-color" content="#07090d">
+<link rel="canonical" href="https://sentinel2fa.xyz/docs/remote-launch.html">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sentinel">
+<meta property="og:title" content="Remote Launch - Sentinel docs">
+<meta property="og:description" content="Allowlisted apps, ID-only commands and a required 2FA code.">
+<meta property="og:url" content="https://sentinel2fa.xyz/docs/remote-launch.html">
+<meta property="og:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remote Launch - Sentinel docs">
+<meta name="twitter:description" content="Allowlisted apps, ID-only commands and a required 2FA code.">
+<meta name="twitter:image" content="https://sentinel2fa.xyz/assets/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/docs.css?v=20261208">
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="Sentinel home"><span class="brand-mark"><img src="/assets/img/logo-tight.png" alt="" width="24" height="24"></span><span class="brand-word">Sentinel</span><span class="brand-sub">Self-hosted</span></a>
+    <nav class="nav" aria-label="Primary"><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/docs/" class="is-active">Docs</a></nav>
+    <div class="nav-actions">
+      <a class="gh-badge" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener" aria-label="Sentinel on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <a class="btn btn-primary" href="/docs/getting-started.html">Get started</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="/#relay">Relay</a><a href="/docs/">Docs</a>
+    <div class="mobile-actions"><a class="btn btn-ghost" href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a class="btn btn-primary" href="/docs/getting-started.html">Get started</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="docs-shell">
+      <button class="docs-menu-btn" id="docsMenuBtn" type="button" aria-expanded="false" aria-controls="docsSide">Docs menu</button>
+      <aside class="docs-side" id="docsSide">
+        <div class="docs-group"><h2>Start here</h2><a href="/docs/">Overview</a><a href="/docs/getting-started.html">Getting started</a><a href="/docs/faq.html">Troubleshooting</a></div>
+        <div class="docs-group"><h2>Relay</h2><a href="/docs/relay.html">Host a relay</a><a href="/docs/api.html">API reference</a></div>
+        <div class="docs-group"><h2>Clients</h2><a href="/docs/phone.html">Phone app</a><a href="/docs/watch.html">Wear OS</a><a href="/docs/flipper.html">Flipper Zero</a><a href="/docs/usb-key.html">USB key</a><a href="/docs/remote-launch.html" aria-current="page">Remote Launch</a></div>
+        <div class="docs-group"><h2>Security</h2><a href="/docs/security.html">Security model</a></div>
+      </aside>
+
+      <div class="docs-main">
+        <div class="docs-crumb"><a href="/">Sentinel</a><span>/</span><a href="/docs/">Docs</a><span>/</span><span>Remote Launch</span></div>
+        <h1>Open an allowlisted app, not a command line.</h1>
+        <p class="docs-lede">Remote Launch puts a small app launcher on your phone. The agent extracts the icons and publishes IDs; the phone sends only an ID. Paths and arguments never leave the PC, and every launch still requires the 2FA code.</p>
+
+        <h2 id="setup">Add entries</h2>
+        <ol>
+          <li>On the PC: Agent -&gt; <strong>Settings -&gt; Remote Launch</strong>.</li>
+          <li>Add an <code>.exe</code> or <code>.lnk</code> and give it a clear local name.</li>
+          <li>The agent extracts a 64x64 icon and uploads only <code>{id, name, icon}</code> to the relay.</li>
+          <li>On the phone: open the <strong>Apps</strong> tab or Remote Launch page and refresh.</li>
+          <li>Tap an entry, enter the live code, and the PC launches that ID.</li>
+        </ol>
+
+        <h2 id="security">The security model</h2>
+        <div class="callout ok">
+          <span class="callout-label">ID-only</span>
+          <p>The relay never receives an executable path or arguments. The phone asks to launch <code>entry_id</code>, the relay checks it against the device's allowlist, and the agent validates the same ID locally before starting the process.</p>
+        </div>
+        <ul>
+          <li>The relay stores only the entry ID, name and icon.</li>
+          <li>The agent keeps the real path and arguments local.</li>
+          <li>A launch always requires the TOTP code, even when the device policy would otherwise skip 2FA.</li>
+          <li>Unknown, edited or removed entries are rejected.</li>
+          <li>The phone never receives a shell or a free-form command field.</li>
+        </ul>
+
+        <h2 id="limits">Limits</h2>
+        <ul>
+          <li>Up to 50 entries.</li>
+          <li>Icons are extracted from the file's associated icon; some shortcuts show a generic icon.</li>
+          <li>The agent can only launch entries you added. It does not accept paths from the relay.</li>
+          <li>A local administrator still controls the machine. This is an allowlist, not a sandbox.</li>
+        </ul>
+
+        <h2 id="use">Good uses</h2>
+        <div class="doc-grid">
+          <div class="doc-card"><h3>A media app</h3><p>Start a music player or a game launcher without exposing a shell.</p><span>Allowlisted</span></div>
+          <div class="doc-card"><h3>A work tool</h3><p>Open a specific remote-support or build tool after a 2FA confirmation.</p><span>2FA required</span></div>
+          <div class="doc-card"><h3>A scripted shortcut</h3><p>Point at a fixed <code>.lnk</code> with the arguments already baked in.</p><span>Local only</span></div>
+          <div class="doc-card"><h3>Not a shell</h3><p>Remote Launch is deliberately not an arbitrary command runner.</p><span>By design</span></div>
+        </div>
+
+        <p>The full allowlist behavior, icon extraction and command flow are in <a href="https://github.com/WhatAVibe/Sentinel/blob/main/docs/REMOTE-LAUNCH.md" target="_blank" rel="noopener">docs/REMOTE-LAUNCH.md</a>.</p>
+
+        <div class="docs-pager">
+          <a href="/docs/usb-key.html"><span>Previous</span><b>USB presence key</b></a>
+          <a class="next" href="/docs/faq.html"><span>Next</span><b>Troubleshooting -&gt;</b></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand"><img src="/assets/img/logo-tight.png" alt="" width="26" height="26"><span>Sentinel</span></div><p class="foot-copy">Self-hosted remote control for your own Windows PC. Open source, encrypted by design, and visible by default.</p></div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>Product</h4><a href="/#overview">Overview</a><a href="/#features">Features</a><a href="/#surfaces">Every surface</a><a href="/#security">Security</a><a href="https://github.com/WhatAVibe/Sentinel/releases/latest" target="_blank" rel="noopener">Releases</a></div>
+        <div class="foot-col"><h4>Docs</h4><a href="/docs/getting-started.html">Getting started</a><a href="/docs/relay.html">Relay setup</a><a href="/docs/api.html">API reference</a><a href="/docs/phone.html">Phone app</a><a href="/docs/faq.html">FAQ</a></div>
+        <div class="foot-col"><h4>Project</h4><a href="https://github.com/WhatAVibe/Sentinel" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a><a href="https://github.com/WhatAVibe/Sentinel/blob/main/SECURITY.md" target="_blank" rel="noopener">Security policy</a><a href="mailto:admin@whatavibe.net">admin@whatavibe.net</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>SENTINEL / DOCS / MIT</span><span><span>For devices you own</span><span class="sep" aria-hidden="true"></span><span>No stealth mode</span><span class="sep" aria-hidden="true"></span><span>v3.2.1</span></span></div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=20261208" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "server_name": "Sentinel Relay",
+  "host": "0.0.0.0",
+  "port": 8765,
+  "storage_dir": "storage",
+  "public_url": "https://relay.sentinel2fa.xyz",
+  "pair_code_ttl_seconds": 600,
+  "command_timeout_seconds": 90,
+  "command_ttl_seconds": 120,
+  "retention_days": 30,
+  "max_upload_mb": 32,
+  "allow_registration": true,
+  "log_requests": true
+}
